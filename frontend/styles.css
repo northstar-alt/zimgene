@@ -65,6 +65,8 @@ select {
     display: flex;
     align-items: center;
     gap: 0.75rem;
+    background: var(--bg-dark);
+    color: white;
 }
 
 .flag-icon {
@@ -79,11 +81,6 @@ select {
     border-top: 1px solid #ddd;
     font-size: 0.85rem;
     color: #555;
-}
-
-.site-header {
-    background: var(--bg-dark);
-    color: white;
 }
 
 .nav {
