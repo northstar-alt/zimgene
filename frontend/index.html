@@ -9,53 +9,77 @@
     <body>
         <div class="flag-stripe"></div>
         <header class="site-header">
-            <svg class="flag-icon" viewBox="0 0 70 40" role="img" aria-label="Flag of Zimbabwe">
-                <rect y="0" width="70" height="5.72" fill="#319208"/>
-                <rect y="5.71" width="70" height="5.72" fill="#FFD200"/>
-                <rect y="11.43" width="70" height="5.72" fill="#DE2010"/>
-                <rect y="17.14" width="70" height="5.72" fill="#000"/>
-                <rect y="22.86" width="70" height="5.72" fill="#DE2010"/>
-                <rect y="28.57" width="70" height="5.72" fill="#FFD200"/>
-                <rect y="34.28" width="70" height="5.72" fill="#319208"/>
-                <polygon points="0,0 20,20 0,40" fill="#fff" stroke="#000" stroke-width="1.5"/>
-                <polygon points="7,14.5 8.23,18.3 12.23,18.3 9,20.65 10.23,24.45 7,22.1 3.77,24.45 5,20.65 1.77,18.3 5.77,18.3" fill="#DE2010"/>
-            </svg>
-            <h1>ZimGENE</h1>
+            <div class="container nav">
+                <div class="brand">
+                    <svg class="flag-icon" viewBox="0 0 70 40" role="img" aria-label="Flag of Zimbabwe">
+                        <rect y="0" width="70" height="5.72" fill="#319208"/>
+                        <rect y="5.71" width="70" height="5.72" fill="#FFD200"/>
+                        <rect y="11.43" width="70" height="5.72" fill="#DE2010"/>
+                        <rect y="17.14" width="70" height="5.72" fill="#000"/>
+                        <rect y="22.86" width="70" height="5.72" fill="#DE2010"/>
+                        <rect y="28.57" width="70" height="5.72" fill="#FFD200"/>
+                        <rect y="34.28" width="70" height="5.72" fill="#319208"/>
+                        <polygon points="0,0 20,20 0,40" fill="#fff" stroke="#000" stroke-width="1.5"/>
+                        <polygon points="7,14.5 8.23,18.3 12.23,18.3 9,20.65 10.23,24.45 7,22.1 3.77,24.45 5,20.65 1.77,18.3 5.77,18.3" fill="#DE2010"/>
+                     </svg>
+                
+                    <span class="brand-name">ZimGENE</span>
+                </div>
+                <nav>
+                    <a href="#organisms">Organisms</a>
+                    <a href="#sequences">Sequences</a>
+                    <a href="https://zimgene.onrender.com/docs">API</a>
+                </nav>
+            </div>
         </header>
-        <p>Zimbabwe-focused genomic curation prototype</p>
-        <ul id="species-list"></ul>
-        <h2>Organisms</h2>
-        <select id="status-filter">
-            <option value="">All</option>
-            <option value="infected">Infected</option>
-            <option value="healthy">Healthy</option>
-        </select>
-        <table id="organism-table">
-            <thead>
-                <tr>
-                    <th>Species</th>
-                    <th>Pathogen</th>
-                    <th>Status</th>
-                    <th>Collected</th>
-                </tr>
-            </thead>
-            <tbody></tbody>
-        </table>
-        <h2>Sequences</h2>
-        <table id="sequence-table">
-            <thead>
-                <tr>
-                    <th>Accession</th>
-                    <th>Type</th>
-                    <th>Length (bp)</th>
-                    <th>GC %</th>
-                </tr>
-            </thead>
-            <tbody></tbody>
-        </table>
-        <button id="prev-page">Previous</button>
-        <span id="page-label"></span>
-        <button id="next-page">Next</button>
+
+        <section class="hero">
+            <div class="container">
+                <p class="eyebrow">Zimbabwe · livestock and crop pathogens</p>
+                <h1>Pathogen genomes, <em>curated for Zimbabwe.</em></h1>
+                <p class="lead">Sequence records from NCBI for the viruses affecting Zimbabwe's cattle, pigs, maize, and tobacco, stored in one database with an open API.</p>
+                <a class="btn" href="#organisms">Browse the data</a>
+            </div>
+        </section>
+
+        <main class="container">
+            <p>Zimbabwe-focused genomic curation prototype</p>
+            <ul id="species-list"></ul>
+            <h2 id="organisms">Organisms</h2>
+            <select id="status-filter">
+                <option value="">All</option>
+                <option value="infected">Infected</option>
+                <option value="healthy">Healthy</option>
+            </select>
+
+         <table id="organism-table">
+                <thead>
+                    <tr>
+                        <th>Species</th>
+                        <th>Pathogen</th>
+                        <th>Status</th>
+                        <th>Collected</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+
+            <h2 id="sequences">Sequences</h2>
+            <table id="sequence-table">
+                <thead>
+                    <tr>
+                        <th>Accession</th>
+                        <th>Type</th>
+                        <th>Length (bp)</th>
+                        <th>GC %</th>
+                    </tr>
+                </thead>
+                <tbody></tbody>
+            </table>
+            <button id="prev-page">Previous</button>
+            <span id="page-label"></span>
+            <button id="next-page">Next</button>
+        </main>
         <footer class="site-footer">
             <p>An independent student project. Not affiliated with or endorsed by any government body. Sequence records come from NCBI GenBank.</p>
         </footer>

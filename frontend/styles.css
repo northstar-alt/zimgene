@@ -4,6 +4,8 @@
     --flag-yellow: #ffd200;
     --flag-red: #de2010;
     --ink: #111111;
+    --bg-dark: #10281a;
+    --gold: #d9ad4e;
 }
 
 .flag-stripe {
@@ -17,11 +19,16 @@
 
 body {
     font-family: system-ui, sans-serif;
-    max-width: 900px;
-    margin: 2rem auto;
+    margin: 0;
     padding: 0 1rem;
     color: #1a1a1a;
     line-height: 1.5;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 1rem;
 }
 
 h1 {
@@ -72,4 +79,79 @@ select {
     border-top: 1px solid #ddd;
     font-size: 0.85rem;
     color: #555;
+}
+
+.site-header {
+    background: var(--bg-dark);
+    color: white;
+}
+
+.nav {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1rem;
+    padding-bottom: 1rem;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
+.brand-name {
+    font-family: Georgia, serif;
+    font-size: 1.4rem;
+}
+
+.site-header nav a {
+    color: #d8e4da;
+    text-decoration: none;
+    margin-left: 1.5rem;
+}
+
+.site-header nav a:hover {
+  color: var(--gold);
+}
+
+.hero {
+  background: linear-gradient(135deg, #10281a 0%, #1d4a2e 100%);
+  color: white;
+  padding: 5rem 0 4rem;
+}
+
+.eyebrow {
+  color: var(--gold);
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-size: 0.8rem;
+}
+
+.hero h1 {
+  font-family: Georgia, serif;
+  font-size: clamp(2.2rem, 6vw, 4rem);
+  line-height: 1.1;
+  margin: 0.5rem 0 1rem;
+  color: white;
+}
+
+.hero h1 em {
+  color: var(--gold);
+}
+
+.lead {
+  max-width: 36rem;
+  color: #d8e4da;
+}
+
+.btn {
+  display: inline-block;
+  margin-top: 1rem;
+  padding: 0.7rem 1.4rem;
+  background: var(--gold);
+  color: #10281a;
+  border-radius: 999px;
+  text-decoration: none;
+  font-weight: 600;
 }
