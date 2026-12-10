@@ -1,12 +1,40 @@
 :root {
     --flag-green: #319208;
-    --deep-green: #14532d;
     --flag-yellow: #ffd200;
     --flag-red: #de2010;
-    --ink: #111111;
-    --bg-dark: #10281a;
+    --deep-green: #10281a;
+    --mid-green: #1d4a2e;
     --gold: #d9ad4e;
+    --paper: #f6f4ec;
+    --ink: #1a1a1a;
+    --line: #e2dfd2;
 }
+
+* { box-sizing: border-box; }
+
+body {
+    font-family: system-ui, sans-serif;
+    margin: 0;
+    background: var(--paper); 
+    color: var(--ink);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 0 1.25rem;
+}
+
+main { padding: 3rem 0 4rem; }
+
+h2 {
+    font-family: Georgia, serif;
+    color: var(--deep-green);
+    margin: 2.5rem 0 1rem;
+}
+
+/* flag stripe*/
 
 .flag-stripe {
     height: 14px;
@@ -17,72 +45,11 @@
     var(--flag-green) 85.71% 100%);    
 }
 
-body {
-    font-family: system-ui, sans-serif;
-    margin: 0;
-    padding: 0 1rem;
-    color: #1a1a1a;
-    line-height: 1.5;
-}
-
-.container {
-    max-width: 1000px;
-    margin: 0 auto;
-    padding: 0 1rem;
-}
-
-h1 {
-    color: var(--deep-green);
-}
-
-table {
-    width: 100%;
-    border-collapse: collapse;
-    margin-top: 1rem;
-}
-
-th, td {
-    padding: 0.6rem 0.8rem;
-    text-align: left;
-    border-bottom: 1px solid #ddd;
-}
-
-th {
+/* header */
+.site-header {
     background: var(--deep-green);
     color: white;
 }
-
-tr:hover td {
-    background: #f0fdf4;
-}
-
-select {
-    padding: 0.4rem;
-    font-size: 1rem;
-}
-
-.site-header {
-    display: flex;
-    align-items: center;
-    gap: 0.75rem;
-    background: var(--bg-dark);
-    color: white;
-}
-
-.flag-icon {
-    width: 44px;
-    height: auto;
-    border: 1px solid #ccc;
-}
-
-.site-footer {
-    margin-top: 3rem;
-    padding: 1rem 0;
-    border-top: 1px solid #ddd;
-    font-size: 0.85rem;
-    color: #555;
-}
-
 .nav {
     display: flex;
     justify-content: space-between;
@@ -90,65 +57,133 @@ select {
     padding-top: 1rem;
     padding-bottom: 1rem;
 }
-
 .brand {
     display: flex;
     align-items: center;
     gap: 0.75rem;
 }
-
 .brand-name {
     font-family: Georgia, serif;
     font-size: 1.4rem;
 }
-
+.flag-icon {
+    width: 44px;
+    height: auto;
+    border: 1px solid #ccc;
+}
 .site-header nav a {
     color: #d8e4da;
     text-decoration: none;
     margin-left: 1.5rem;
 }
-
 .site-header nav a:hover {
   color: var(--gold);
 }
 
+/* hero */
 .hero {
-  background: linear-gradient(135deg, #10281a 0%, #1d4a2e 100%);
-  color: white;
-  padding: 5rem 0 4rem;
+    background: linear-gradient(135deg, #10281a, var(--deep-green) 0%, var(--mid-green) 100%);
+    color: white;
+    padding: 5rem 0 7rem;
+    clip-path: polygon(0 0, 100% 0, 100% calc(100% - 3rem), 0 100%);
 }
-
 .eyebrow {
-  color: var(--gold);
-  text-transform: uppercase;
-  letter-spacing: 0.15em;
-  font-size: 0.8rem;
+    color: var(--gold);
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    font-size: 0.8rem;
 }
-
 .hero h1 {
-  font-family: Georgia, serif;
-  font-size: clamp(2.2rem, 6vw, 4rem);
-  line-height: 1.1;
-  margin: 0.5rem 0 1rem;
-  color: white;
+    font-family: Georgia, serif;
+    font-size: clamp(2.2rem, 6vw, 4rem);
+    line-height: 1.1;
+    margin: 0.5rem 0 1rem;
+    color: white;
 }
-
 .hero h1 em {
-  color: var(--gold);
+    color: var(--gold);
 }
-
 .lead {
-  max-width: 36rem;
-  color: #d8e4da;
+    max-width: 36rem;
+    color: #d8e4da;
+}
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.7rem;
+    margin-top: 1.25rem;
 }
 
 .btn {
-  display: inline-block;
-  margin-top: 1rem;
-  padding: 0.7rem 1.4rem;
-  background: var(--gold);
-  color: #10281a;
-  border-radius: 999px;
-  text-decoration: none;
-  font-weight: 600;
+    display: inline-block;
+    padding: 0.7rem 1.4rem;
+    background: var(--gold);
+    color: var(--deep-green);
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 600;
+}
+.btn-outline {
+    background: transparent;
+    color: white;
+    border: 1px solid #6f8f78;
+}
+
+/* host species chips */
+#species-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+}
+#species-list li {
+    background: #e3ecdf;
+    color: var(--deep-green);
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+}
+
+/* tables and controls */
+select, button {
+    font-size: 1rem;
+    padding: 0.4rem 0.8rem;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: white;
+}
+button:disabled {
+    opacity: 0.4;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    margin-top: 1rem 0;
+}
+th, td {
+    padding: 0.6rem 0.8rem;
+    text-align: left;
+    border-bottom: 1px solid var(--line);
+}
+th {
+    background: var(--deep-green);
+    color: white;
+}
+tr:hover td {
+    background: #f0f5ec;
+}
+td a {
+    color: var(--mid-green);
+}
+
+/* footer */
+.site-footer {
+    background: var(--deep-green);
+    color: #b9c9bd;
+    padding: 1.5rem 0;
+    font-size: 0.85rem;
 }
