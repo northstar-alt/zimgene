@@ -7,7 +7,7 @@ import db
 origins = [
     o.strip()
     for o in os.getenv(
-        "CORS_ORIGINS", "http://localhost:3000,http://localhost:5173"
+        "CORS_ORIGINS", "http://localhost:3000,http://localhost:5173,http://localhost:5500"
     ).split(",")
 ]
 
@@ -86,11 +86,28 @@ def get_pathogen(pathogen_id: int):
 
 
 @app.get("/organisms")
-def list_organisms(host_status: str = None, species_name: str = None, pathogen_name: str = None, limit: int = Query(100, ge=1, le=500), offset: int = Query(0, ge=0)):
-    """Return one page of organisms..."""
+def list_organisms(
+    host_status: str = None,
+    species_name: str = None,
+    pathogen_name: str = None,
+    province: str = None,
+    specimen_type: str = None,
+    limit: int = Query(100, ge=1, le=500),
+    offset: int = Query(0, ge=0),
+):
+    """Return one page of organisms joined with species, pathogen, and collection site."""
     conn = db.get_connection()
     try:
-        return db.get_all_organisms(conn, host_status, species_name, pathogen_name, limit, offset)
+        return db.get_all_organisms(
+            conn,
+            host_status=host_status,
+            species_name=species_name,
+            pathogen_name=pathogen_name,
+            province=province,
+            specimen_type=specimen_type,
+            limit=limit,
+            offset=offset,
+        )
     finally:
         conn.close()
 
@@ -110,13 +127,46 @@ def get_organism(organism_id: int):
 
 @app.get("/sequences")
 def list_sequences(
-    limit: int = Query(100, ge=1, le=500), 
-    offset: int = Query(0, ge=0)
+    limit: int = Query(100, ge=1, le=500),
+    offset: int = Query(0, ge=0),
+    pathogen_name: str = None,
+    species_name: str = None,
+    species_category: str = None,
+    sequence_type: str = None,
+    qc_status: str = None,
+    scale: str = Query(None, pattern="^(genome|fragment)$"),
+    min_length: int = Query(None, ge=0),
+    max_length: int = Query(None, ge=0),
+    min_gc: float = Query(None, ge=0.0, le=100.0),
+    max_gc: float = Query(None, ge=0.0, le=100.0),
+    search: str = None,
+    sort_by: str = Query(
+        "sequence_id",
+        pattern="^(sequence_id|ncbi_accession|sequence_length|gc_content|retrieved_at|pathogen_name)$",
+    ),
+    sort_dir: str = Query("asc", pattern="^(asc|desc)$"),
 ):
-    """Return a lightweight summary of every sequence Use ?limit= and ?offset= to page through results."""
+    """Return joined summaries of sequences with optional filters and sorting."""
     conn = db.get_connection()
     try:
-        return db.get_all_sequences(conn, limit, offset)
+        return db.get_all_sequences(
+            conn,
+            limit=limit,
+            offset=offset,
+            pathogen_name=pathogen_name,
+            species_name=species_name,
+            species_category=species_category,
+            sequence_type=sequence_type,
+            qc_status=qc_status,
+            scale=scale,
+            min_length=min_length,
+            max_length=max_length,
+            min_gc=min_gc,
+            max_gc=max_gc,
+            search=search,
+            sort_by=sort_by,
+            sort_dir=sort_dir,
+        )
     finally:
         conn.close()
 
@@ -183,5 +233,15 @@ def get_qc_metric(qc_id: int):
         if qc_metric is None:
             raise HTTPException(status_code=404, detail="QC metric not found")
         return qc_metric
+    finally:
+        conn.close()
+
+
+@app.get("/stats")
+def get_stats():
+    """Return aggregated counts and summary statistics for the explorer dashboard."""
+    conn = db.get_connection()
+    try:
+        return db.get_database_stats(conn)
     finally:
         conn.close()

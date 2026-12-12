@@ -12,17 +12,17 @@ Curated genomic database and analysis pipeline for livestock and crop pathogens 
 ## What it does
 
 1. A Python/BioPython pipeline pulls sequence records from NCBI via Entrez.
-2.  Records are stored in a normalized PostgreSQL schema (9 tables).
+2. Records are stored in a normalized PostgreSQL schema (9 tables).
 3. R scripts produce GC-content and sequence-length visualizations.
 4. A read-only FastAPI service exposes the data over HTTPS.
-5. A plain HTML/CSS/JS frontend displays organisms and sequences.
+5. A React + TypeScript web application separates public landing pages (`/`, `/about`) from a filterable database explorer (`/app/*`) with light/dark mode, dashboard charts, sequence/FASTA inspection, and Zimbabwe collection site mapping.
 
 ---
 
 ## Tech Stack & Dependencies
 
 PostgreSQL (Neon), Python (BioPython, psycopg 3, FastAPI), R (ggplot2),
-HTML/CSS/JavaScript. Hosted on Render.
+React, TypeScript, Vite, Tailwind CSS, Recharts. Hosted on Render.
 
 ---
 
@@ -32,10 +32,11 @@ HTML/CSS/JavaScript. Hosted on Render.
 |---|---|
 | /species, /species/{id} | Host species |
 | /pathogens, /pathogens/{id} | Pathogens |
-| /organisms | Specimens (filters: host_status, species_name, pathogen_name) |
-| /sequences, /sequences/{id} | Sequence summaries and full records |
+| /organisms, /organisms/{id} | Specimens joined with collection site (filters: host_status, species_name, pathogen_name, province, specimen_type) |
+| /sequences, /sequences/{id} | Sequence summaries with pathogen/species/QC joins (filters: pathogen_name, species_name, species_category, sequence_type, qc_status, scale, min_length, max_length, min_gc, max_gc, search, sort_by, sort_dir) and full records |
 | /collection_site, /collection_site/{id} | Collection sites |
 | /qc, /qc/{id} | QC records |
+| /stats | Aggregated database counts and per-pathogen sequence/GC summaries |
 
 All list endpoints support ?limit= and ?offset=.
 
@@ -93,7 +94,21 @@ python -m uvicorn main:app --reload
 Set `CORS_ORIGINS` to your frontend's address if it differs from the localhost defaults.
 
 ### 4. Frontend (`frontend/`)
-Set `API_URL` at the top of `app.js`, then run `python -m http.server 5500` from that folder.
+Run the Vite + React + TypeScript dev server on port 5500 (matching the default API CORS allowlist):
+
+```
+cd frontend
+npm install
+npm run dev
+```
+
+Optionally set `VITE_API_URL` (defaults to `https://zimgene.onrender.com`) in `frontend/.env`.
+
+**Render Static Site deployment:**
+- Root Directory: `frontend`
+- Build Command: `npm install && npm run build`
+- Publish Directory: `dist`
+- Rewrite rule: `/*` → `/index.html` (`200`, configured via `frontend/public/_redirects`)
 
 ## 5. R plots (`r/`)
 Open `visualization.R` in RStudio, choose Session > Set Working Directory >
