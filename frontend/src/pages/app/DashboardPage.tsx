@@ -37,11 +37,10 @@ export function DashboardPage() {
   const navigate = useNavigate();
 
   const isDark = theme === 'dark';
-  const gridColor = isDark ? '#263044' : '#E2E8F0';
-  const axisTickColor = isDark ? '#94A3B8' : '#475569';
-  const tooltipBg = isDark ? '#111827' : '#FFFFFF';
-  const tooltipBorder = isDark ? '#37455F' : '#CBD5E1';
-  const tooltipText = isDark ? '#F1F5F9' : '#0F172A';
+  const gridColor = isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)';
+  const axisTickColor = isDark ? '#a1a1aa' : '#5c5c66';
+  const tooltipBg = isDark ? '#222227' : '#ffffff';
+  const tooltipText = isDark ? '#f4f4f6' : '#141416';
 
   const barData = useMemo(
     () =>
@@ -86,7 +85,7 @@ export function DashboardPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-3">
+      <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight text-[var(--text-primary)]">
             Database Dashboard
@@ -97,39 +96,42 @@ export function DashboardPage() {
         </div>
         <Link
           to="/app/sequences"
-          className="inline-flex items-center gap-1.5 rounded-md bg-[var(--accent)] px-3.5 py-2 text-xs font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)]"
+          className="luma-btn-primary inline-flex items-center gap-1.5 px-4 py-2 text-xs font-semibold"
         >
           Explore Sequences
           <ArrowRight size={14} />
         </Link>
       </div>
 
-      {/* 6 KPI Cards */}
-      <section aria-label="Key metrics" className="grid grid-cols-2 gap-3 sm:grid-cols-3 xl:grid-cols-6">
-        <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] p-4">
-          <div className="text-xs text-[var(--text-muted)]">Reference Sequences</div>
+      {/* Single Calm Luma Metric Card (Zero Nested Borders) */}
+      <section
+        aria-label="Key metrics"
+        className="luma-card grid grid-cols-2 gap-6 p-6 sm:grid-cols-3 xl:grid-cols-6"
+      >
+        <div>
+          <div className="text-xs font-medium text-[var(--text-muted)]">Reference Sequences</div>
           <div className="mt-1.5 font-mono text-2xl font-semibold tabular-nums text-[var(--text-primary)]">
             {isReady ? stats.counts.sequences.toLocaleString() : '—'}
           </div>
           <div className="mt-1 text-[11px] tabular-nums text-[var(--text-secondary)]">
             {isReady
-              ? `${stats.genomeCount} genome · ${stats.fragmentCount} fragment`
+              ? `${stats.genomeCount} genome · ${stats.fragmentCount} frag`
               : 'Loading'}
           </div>
         </div>
 
-        <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] p-4">
-          <div className="text-xs text-[var(--text-muted)]">Priority Pathogens</div>
+        <div>
+          <div className="text-xs font-medium text-[var(--text-muted)]">Priority Pathogens</div>
           <div className="mt-1.5 font-mono text-2xl font-semibold tabular-nums text-[var(--text-primary)]">
             {isReady ? stats.counts.pathogens : '—'}
           </div>
           <div className="mt-1 text-[11px] text-[var(--text-secondary)]">
-            Tracked viral &amp; microbial agents
+            Tracked disease agents
           </div>
         </div>
 
-        <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] p-4">
-          <div className="text-xs text-[var(--text-muted)]">Host Species</div>
+        <div>
+          <div className="text-xs font-medium text-[var(--text-muted)]">Host Species</div>
           <div className="mt-1.5 font-mono text-2xl font-semibold tabular-nums text-[var(--text-primary)]">
             {isReady ? stats.counts.species : '—'}
           </div>
@@ -138,28 +140,28 @@ export function DashboardPage() {
           </div>
         </div>
 
-        <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] p-4">
-          <div className="text-xs text-[var(--text-muted)]">Specimen Records</div>
+        <div>
+          <div className="text-xs font-medium text-[var(--text-muted)]">Specimen Records</div>
           <div className="mt-1.5 font-mono text-2xl font-semibold tabular-nums text-[var(--text-primary)]">
             {isReady ? stats.counts.organisms : '—'}
           </div>
           <div className="mt-1 text-[11px] text-[var(--text-secondary)]">
-            Surveillance organism entries
+            Surveillance entries
           </div>
         </div>
 
-        <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] p-4">
-          <div className="text-xs text-[var(--text-muted)]">Collection Sites</div>
+        <div>
+          <div className="text-xs font-medium text-[var(--text-muted)]">Collection Sites</div>
           <div className="mt-1.5 font-mono text-2xl font-semibold tabular-nums text-[var(--text-primary)]">
             {isReady ? stats.counts.collection_sites : '—'}
           </div>
           <div className="mt-1 text-[11px] text-[var(--text-secondary)]">
-            Sites across Zimbabwe
+            Across Zimbabwe
           </div>
         </div>
 
-        <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] p-4">
-          <div className="text-xs text-[var(--text-muted)]">QC Pass Rate</div>
+        <div>
+          <div className="text-xs font-medium text-[var(--text-muted)]">QC Pass Rate</div>
           <div className="mt-1.5 font-mono text-2xl font-semibold tabular-nums text-[var(--text-primary)]">
             {isReady && stats.qcPassRate !== null ? `${stats.qcPassRate}%` : '—'}
           </div>
@@ -172,18 +174,16 @@ export function DashboardPage() {
       </section>
 
       {/* Primary Charts */}
-      <section className="grid grid-cols-1 gap-4 lg:grid-cols-2">
+      <section className="grid grid-cols-1 gap-5 lg:grid-cols-2">
         {/* Bar chart: Sequences per Pathogen */}
-        <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] p-5">
-          <div className="mb-4 flex items-start justify-between gap-2">
-            <div>
-              <h2 className="text-sm font-semibold text-[var(--text-primary)]">
-                Sequences per Pathogen
-              </h2>
-              <p className="text-xs text-[var(--text-muted)]">
-                Click any bar to filter the sequence explorer by that pathogen.
-              </p>
-            </div>
+        <div className="luma-card p-6">
+          <div className="mb-5">
+            <h2 className="text-sm font-semibold text-[var(--text-primary)]">
+              Sequences per Pathogen
+            </h2>
+            <p className="mt-0.5 text-xs text-[var(--text-muted)]">
+              Select a bar to filter the sequence explorer by that pathogen.
+            </p>
           </div>
           <div className="h-72 w-full">
             {isReady && barData.length > 0 ? (
@@ -203,13 +203,14 @@ export function DashboardPage() {
                     tickLine={false}
                   />
                   <Tooltip
-                    cursor={{ fill: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(15,23,42,0.04)' }}
+                    cursor={{ fill: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.03)' }}
                     contentStyle={{
                       backgroundColor: tooltipBg,
-                      borderColor: tooltipBorder,
+                      border: 'none',
                       color: tooltipText,
-                      borderRadius: '6px',
+                      borderRadius: '12px',
                       fontSize: '12px',
+                      boxShadow: 'var(--shadow-luma-lg)',
                     }}
                     formatter={(value) => [`${value} sequences`, 'Count']}
                     labelFormatter={(_, payload) => {
@@ -219,7 +220,7 @@ export function DashboardPage() {
                   />
                   <Bar
                     dataKey="count"
-                    radius={[4, 4, 0, 0]}
+                    radius={[6, 6, 0, 0]}
                     cursor="pointer"
                     onClick={(data) => {
                       const pName = (data as { pathogen_name?: string })?.pathogen_name;
@@ -243,21 +244,21 @@ export function DashboardPage() {
         </div>
 
         {/* Scatter chart: GC Content vs Sequence Length (log10) */}
-        <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] p-5">
-          <div className="mb-4 flex flex-wrap items-start justify-between gap-2">
+        <div className="luma-card p-6">
+          <div className="mb-5 flex flex-wrap items-start justify-between gap-2">
             <div>
               <h2 className="text-sm font-semibold text-[var(--text-primary)]">
                 GC Content vs. Sequence Length
               </h2>
-              <p className="text-xs text-[var(--text-muted)]">
-                Log-scale nucleotide length (bp) vs. GC%. Click any point to inspect the record.
+              <p className="mt-0.5 text-xs text-[var(--text-muted)]">
+                Log-scale nucleotide length (bp) vs. GC%. Select any point to inspect.
               </p>
             </div>
             <div className="flex flex-wrap gap-3 text-[11px] text-[var(--text-secondary)]">
               {scatterGroups.map((g) => (
                 <span key={g.pathogenName} className="inline-flex items-center gap-1.5">
                   <span
-                    className="h-2.5 w-2.5 rounded-full"
+                    className="h-2 w-2 rounded-full"
                     style={{ backgroundColor: g.color }}
                   />
                   <span className="font-mono">{g.shortCode}</span>
@@ -300,7 +301,10 @@ export function DashboardPage() {
                       if (!active || !payload?.length) return null;
                       const pt = payload[0].payload as ScatterPoint;
                       return (
-                        <div className="rounded-md border border-[var(--border)] bg-[var(--bg-surface)] px-3 py-2 text-xs shadow-sm">
+                        <div
+                          className="rounded-xl bg-[var(--bg-elevated)] px-3.5 py-2.5 text-xs"
+                          style={{ boxShadow: 'var(--shadow-luma-lg)' }}
+                        >
                           <div className="font-mono font-semibold text-[var(--text-primary)]">
                             {pt.ncbi_accession}
                           </div>
@@ -310,7 +314,6 @@ export function DashboardPage() {
                           <div className="mt-1 font-mono tabular-nums text-[var(--text-muted)]">
                             {pt.sequence_length.toLocaleString()} bp · {pt.gc_content.toFixed(2)}% GC
                           </div>
-                          <div className="text-[11px] text-[var(--text-muted)]">{pt.scale}</div>
                         </div>
                       );
                     }}
@@ -340,9 +343,9 @@ export function DashboardPage() {
       </section>
 
       {/* Secondary Panels: Pathogen Summary Table & Specimen Breakdown */}
-      <section className="grid grid-cols-1 gap-4 lg:grid-cols-3">
-        <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] p-5 lg:col-span-2">
-          <div className="mb-3 flex items-center justify-between">
+      <section className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+        <div className="luma-card p-6 lg:col-span-2">
+          <div className="mb-4 flex items-center justify-between">
             <h2 className="text-sm font-semibold text-[var(--text-primary)]">
               Pathogen Genomic Summary
             </h2>
@@ -356,21 +359,21 @@ export function DashboardPage() {
           <div className="overflow-x-auto">
             <table className="w-full border-collapse text-left text-xs">
               <thead>
-                <tr className="border-b border-[var(--border)] text-[var(--text-muted)]">
-                  <th className="py-2 pr-3 font-medium">Pathogen</th>
-                  <th className="px-3 py-2 text-right font-medium">Sequences</th>
-                  <th className="px-3 py-2 text-right font-medium">Genomes / Frag</th>
-                  <th className="px-3 py-2 text-right font-medium">Median GC%</th>
-                  <th className="pl-3 py-2 text-right font-medium">Length Range (bp)</th>
+                <tr className="border-b border-[var(--divider)] text-[var(--text-muted)]">
+                  <th className="py-2.5 pr-3 font-medium">Pathogen</th>
+                  <th className="px-3 py-2.5 text-right font-medium">Sequences</th>
+                  <th className="px-3 py-2.5 text-right font-medium">Genomes / Frag</th>
+                  <th className="px-3 py-2.5 text-right font-medium">Median GC%</th>
+                  <th className="pl-3 py-2.5 text-right font-medium">Length Range (bp)</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[var(--border)]">
+              <tbody className="divide-y divide-[var(--divider)]">
                 {stats.sequencesByPathogen.map((row) => (
                   <tr
                     key={row.pathogen_name}
-                    className="transition-colors hover:bg-[var(--bg-subtle)]"
+                    className="transition-colors hover:bg-[var(--bg-fill)]"
                   >
-                    <td className="py-2.5 pr-3">
+                    <td className="py-3 pr-3">
                       <Link
                         to={`/app/sequences?pathogen=${encodeURIComponent(row.pathogen_name)}`}
                         className="font-medium italic text-[var(--text-primary)] hover:text-[var(--accent)]"
@@ -381,16 +384,16 @@ export function DashboardPage() {
                         {row.short_code}
                       </div>
                     </td>
-                    <td className="px-3 py-2.5 text-right font-mono tabular-nums text-[var(--text-primary)]">
+                    <td className="px-3 py-3 text-right font-mono tabular-nums text-[var(--text-primary)]">
                       {row.count}
                     </td>
-                    <td className="px-3 py-2.5 text-right font-mono tabular-nums text-[var(--text-secondary)]">
+                    <td className="px-3 py-3 text-right font-mono tabular-nums text-[var(--text-secondary)]">
                       {row.genome_count} / {row.fragment_count}
                     </td>
-                    <td className="px-3 py-2.5 text-right font-mono tabular-nums text-[var(--text-primary)]">
+                    <td className="px-3 py-3 text-right font-mono tabular-nums text-[var(--text-primary)]">
                       {row.median_gc !== null ? `${row.median_gc.toFixed(1)}%` : '—'}
                     </td>
-                    <td className="pl-3 py-2.5 text-right font-mono tabular-nums text-[var(--text-secondary)]">
+                    <td className="pl-3 py-3 text-right font-mono tabular-nums text-[var(--text-secondary)]">
                       {row.min_length !== null && row.max_length !== null
                         ? `${row.min_length.toLocaleString()}–${row.max_length.toLocaleString()}`
                         : '—'}
@@ -402,7 +405,7 @@ export function DashboardPage() {
           </div>
         </div>
 
-        <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] p-5 space-y-5">
+        <div className="luma-card p-6 space-y-6">
           <div>
             <div className="flex items-center justify-between">
               <h2 className="text-sm font-semibold text-[var(--text-primary)]">
@@ -415,7 +418,7 @@ export function DashboardPage() {
                 Specimens
               </Link>
             </div>
-            <div className="mt-3 space-y-2.5">
+            <div className="mt-4 space-y-3">
               {stats.organismsByStatus.length === 0 ? (
                 <p className="text-xs text-[var(--text-muted)]">No specimen records loaded.</p>
               ) : (
@@ -425,7 +428,7 @@ export function DashboardPage() {
                       ? Math.round((item.count / stats.counts.organisms) * 100)
                       : 0;
                   return (
-                    <div key={item.host_status} className="space-y-1 text-xs">
+                    <div key={item.host_status} className="space-y-1.5 text-xs">
                       <div className="flex justify-between">
                         <span className="capitalize text-[var(--text-secondary)]">
                           {item.host_status}
@@ -434,9 +437,9 @@ export function DashboardPage() {
                           {item.count} ({pct}%)
                         </span>
                       </div>
-                      <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-subtle)]">
+                      <div className="h-1.5 w-full overflow-hidden rounded-full bg-[var(--bg-fill)]">
                         <div
-                          className="h-full bg-[var(--accent)]"
+                          className="h-full rounded-full bg-[var(--accent)]"
                           style={{ width: `${pct}%` }}
                         />
                       </div>
@@ -447,7 +450,7 @@ export function DashboardPage() {
             </div>
           </div>
 
-          <div className="border-t border-[var(--border)] pt-4">
+          <div className="border-t border-[var(--divider)] pt-5">
             <div className="flex items-center justify-between">
               <h2 className="text-sm font-semibold text-[var(--text-primary)]">
                 QC Status Summary
@@ -459,7 +462,7 @@ export function DashboardPage() {
                 QC Ledger
               </Link>
             </div>
-            <div className="mt-3 space-y-2">
+            <div className="mt-3 space-y-2.5">
               {stats.qcByStatus.map((item) => (
                 <div
                   key={item.qc_status}

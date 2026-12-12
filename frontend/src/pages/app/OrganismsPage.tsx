@@ -106,34 +106,29 @@ export function OrganismsPage() {
   };
 
   return (
-    <div className="space-y-4">
-      <div className="flex flex-wrap items-end justify-between gap-3">
+    <div className="space-y-5">
+      <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight text-[var(--text-primary)]">
             Specimen &amp; Surveillance Records
           </h1>
           <p className="mt-1 text-sm text-[var(--text-secondary)]">
-            Individual host specimen entries tracked in the <code className="font-mono text-xs">organism</code> table.
+            Local host specimen entries tracked in the <code className="font-mono text-xs">organism</code> table, separate from global GenBank reference accessions.
           </p>
         </div>
         <button
           type="button"
           onClick={handleExportCsv}
           disabled={filtered.length === 0}
-          className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--bg-surface)] px-3 py-2 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)] disabled:opacity-40"
+          className="luma-btn-secondary inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium disabled:opacity-40"
         >
           <Download size={14} />
           Export CSV ({filtered.length})
         </button>
       </div>
 
-      {/* Honest provenance distinction notice */}
-      <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] px-4 py-3 text-xs text-[var(--text-secondary)]">
-        <strong className="font-medium text-[var(--text-primary)]">Scope note:</strong> These specimen records represent local surveillance host-pathogen metadata. Nucleotide sequences in the Sequences explorer are global NCBI GenBank reference records rather than direct sequencing output from these specimens.
-      </div>
-
       {/* Filters */}
-      <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] p-4 space-y-3">
+      <div className="luma-card p-5 space-y-3.5">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-5">
           <div className="relative lg:col-span-2">
             <Search
@@ -146,7 +141,7 @@ export function OrganismsPage() {
               onChange={(e) => updateParam('q', e.target.value)}
               placeholder="Search species, pathogen, specimen, notes..."
               aria-label="Search specimens"
-              className="h-9 w-full rounded-md border border-[var(--border)] bg-[var(--bg-canvas)] pl-8 pr-3 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none"
+              className="luma-input h-9 w-full pl-8 pr-3 text-xs placeholder:text-[var(--text-muted)]"
             />
           </div>
 
@@ -154,7 +149,7 @@ export function OrganismsPage() {
             value={hostStatusFilter}
             onChange={(e) => updateParam('status', e.target.value)}
             aria-label="Filter by host status"
-            className="h-9 w-full min-w-0 truncate rounded-md border border-[var(--border)] bg-[var(--bg-canvas)] px-2.5 text-xs text-[var(--text-primary)] focus:border-[var(--accent)] focus:outline-none"
+            className="luma-input h-9 w-full min-w-0 truncate px-3 text-xs"
           >
             <option value="">All host statuses</option>
             <option value="infected">Infected</option>
@@ -167,7 +162,7 @@ export function OrganismsPage() {
             value={speciesFilter}
             onChange={(e) => updateParam('species', e.target.value)}
             aria-label="Filter by host species"
-            className="h-9 w-full min-w-0 truncate rounded-md border border-[var(--border)] bg-[var(--bg-canvas)] px-2.5 text-xs text-[var(--text-primary)] focus:border-[var(--accent)] focus:outline-none"
+            className="luma-input h-9 w-full min-w-0 truncate px-3 text-xs"
           >
             <option value="">All host species</option>
             {species.map((s) => (
@@ -181,7 +176,7 @@ export function OrganismsPage() {
             value={pathogenFilter}
             onChange={(e) => updateParam('pathogen', e.target.value)}
             aria-label="Filter by pathogen"
-            className="h-9 w-full min-w-0 truncate rounded-md border border-[var(--border)] bg-[var(--bg-canvas)] px-2.5 text-xs text-[var(--text-primary)] focus:border-[var(--accent)] focus:outline-none"
+            className="luma-input h-9 w-full min-w-0 truncate px-3 text-xs"
           >
             <option value="">All pathogens</option>
             {pathogens.map((p) => (
@@ -193,13 +188,13 @@ export function OrganismsPage() {
         </div>
 
         {(specimenTypes.length > 0 || provinces.length > 0 || hasFilters) && (
-          <div className="flex flex-wrap items-center gap-3 pt-1">
+          <div className="flex flex-wrap items-center gap-3 pt-0.5">
             {specimenTypes.length > 0 ? (
               <select
                 value={specimenTypeFilter}
                 onChange={(e) => updateParam('specimenType', e.target.value)}
                 aria-label="Filter by specimen type"
-                className="h-8 rounded-md border border-[var(--border)] bg-[var(--bg-canvas)] px-2.5 text-xs text-[var(--text-primary)] focus:border-[var(--accent)] focus:outline-none"
+                className="luma-input h-8 px-3 text-xs"
               >
                 <option value="">All specimen types</option>
                 {specimenTypes.map((t) => (
@@ -215,7 +210,7 @@ export function OrganismsPage() {
                 value={provinceFilter}
                 onChange={(e) => updateParam('province', e.target.value)}
                 aria-label="Filter by province"
-                className="h-8 rounded-md border border-[var(--border)] bg-[var(--bg-canvas)] px-2.5 text-xs text-[var(--text-primary)] focus:border-[var(--accent)] focus:outline-none"
+                className="luma-input h-8 px-3 text-xs"
               >
                 <option value="">All provinces</option>
                 {provinces.map((prov) => (
@@ -240,35 +235,35 @@ export function OrganismsPage() {
         )}
       </div>
 
-      <div className="text-xs tabular-nums text-[var(--text-secondary)]">
+      <div className="px-1 text-xs tabular-nums text-[var(--text-secondary)]">
         {status === 'ready'
           ? `Showing ${filtered.length} of ${organisms.length} specimen records`
           : 'Loading specimen records...'}
       </div>
 
-      <div className="overflow-x-auto rounded-lg border border-[var(--border)] bg-[var(--bg-surface)]">
+      <div className="luma-card overflow-x-auto">
         <table className="w-full min-w-[700px] border-collapse text-left text-xs">
           <thead>
-            <tr className="border-b border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--text-muted)]">
-              <th className="px-4 py-2.5 font-medium">ID</th>
-              <th className="px-4 py-2.5 font-medium">Host Species</th>
-              <th className="px-4 py-2.5 font-medium">Associated Pathogen</th>
-              <th className="px-4 py-2.5 font-medium">Status</th>
-              <th className="px-4 py-2.5 font-medium">Specimen Type</th>
-              <th className="px-4 py-2.5 font-medium">Collected</th>
-              <th className="px-4 py-2.5 font-medium">Location</th>
+            <tr className="border-b border-[var(--divider)] text-[var(--text-muted)]">
+              <th className="px-5 py-3.5 font-medium">ID</th>
+              <th className="px-4 py-3.5 font-medium">Host Species</th>
+              <th className="px-4 py-3.5 font-medium">Associated Pathogen</th>
+              <th className="px-4 py-3.5 font-medium">Status</th>
+              <th className="px-4 py-3.5 font-medium">Specimen Type</th>
+              <th className="px-4 py-3.5 font-medium">Collected</th>
+              <th className="px-5 py-3.5 font-medium">Location</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[var(--border)]">
+          <tbody className="divide-y divide-[var(--divider)]">
             {status === 'loading' ? (
               <tr>
-                <td colSpan={7} className="px-4 py-8 text-center text-[var(--text-muted)]">
+                <td colSpan={7} className="px-5 py-10 text-center text-[var(--text-muted)]">
                   Loading specimens...
                 </td>
               </tr>
             ) : filtered.length === 0 ? (
               <tr>
-                <td colSpan={7} className="px-4 py-8 text-center text-[var(--text-muted)]">
+                <td colSpan={7} className="px-5 py-10 text-center text-[var(--text-muted)]">
                   No specimen records match the current filters.
                 </td>
               </tr>
@@ -277,12 +272,12 @@ export function OrganismsPage() {
                 <tr
                   key={org.organism_id}
                   onClick={() => setSelectedOrganism(org)}
-                  className="cursor-pointer transition-colors hover:bg-[var(--bg-subtle)]"
+                  className="cursor-pointer transition-colors hover:bg-[var(--bg-fill)]"
                 >
-                  <td className="px-4 py-3 font-mono tabular-nums text-[var(--text-muted)]">
+                  <td className="px-5 py-3.5 font-mono tabular-nums text-[var(--text-muted)]">
                     #{org.organism_id}
                   </td>
-                  <td className="px-4 py-3">
+                  <td className="px-4 py-3.5">
                     <div className="italic text-[var(--text-primary)]">{org.species_name}</div>
                     {org.species_common_name ? (
                       <div className="text-[11px] text-[var(--text-muted)]">
@@ -290,7 +285,7 @@ export function OrganismsPage() {
                       </div>
                     ) : null}
                   </td>
-                  <td className="px-4 py-3">
+                  <td className="px-4 py-3.5">
                     {org.pathogen_name ? (
                       <>
                         <div className="italic text-[var(--text-primary)]">
@@ -304,16 +299,16 @@ export function OrganismsPage() {
                       <span className="text-[var(--text-muted)]">None (healthy)</span>
                     )}
                   </td>
-                  <td className="px-4 py-3">
+                  <td className="px-4 py-3.5">
                     <StatusBadge value={org.host_status} variant="host" />
                   </td>
-                  <td className="px-4 py-3 capitalize text-[var(--text-secondary)]">
+                  <td className="px-4 py-3.5 capitalize text-[var(--text-secondary)]">
                     {org.specimen_type ?? '—'}
                   </td>
-                  <td className="px-4 py-3 font-mono tabular-nums text-[var(--text-secondary)]">
+                  <td className="px-4 py-3.5 font-mono tabular-nums text-[var(--text-secondary)]">
                     {org.collection_date ?? '—'}
                   </td>
-                  <td className="px-4 py-3 text-[var(--text-secondary)]">
+                  <td className="px-5 py-3.5 text-[var(--text-secondary)]">
                     {org.province ?? org.site_name ?? '—'}
                   </td>
                 </tr>
@@ -326,17 +321,18 @@ export function OrganismsPage() {
       {/* Specimen Detail Drawer */}
       {selectedOrganism ? (
         <div
-          className="fixed inset-0 z-50 flex justify-end bg-slate-950/45"
+          className="fixed inset-0 z-50 flex justify-end bg-black/50 backdrop-blur-[2px]"
           onClick={() => setSelectedOrganism(null)}
           role="dialog"
           aria-modal="true"
           aria-labelledby="specimen-drawer-title"
         >
           <div
-            className="flex h-full w-full max-w-md flex-col border-l border-[var(--border)] bg-[var(--bg-surface)] shadow-xl"
+            className="flex h-full w-full max-w-md flex-col bg-[var(--bg-elevated)] sm:rounded-l-3xl"
+            style={{ boxShadow: 'var(--shadow-luma-lg)' }}
             onClick={(e) => e.stopPropagation()}
           >
-            <div className="flex items-center justify-between border-b border-[var(--border)] px-5 py-4">
+            <div className="flex items-center justify-between border-b border-[var(--divider)] px-6 py-5">
               <div>
                 <h2
                   id="specimen-drawer-title"
@@ -352,45 +348,45 @@ export function OrganismsPage() {
                 type="button"
                 onClick={() => setSelectedOrganism(null)}
                 aria-label="Close specimen detail"
-                className="inline-flex h-8 w-8 items-center justify-center rounded-md border border-[var(--border)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+                className="inline-flex h-8 w-8 items-center justify-center rounded-full bg-[var(--bg-fill)] text-[var(--text-secondary)] hover:bg-[var(--bg-fill-hover)] hover:text-[var(--text-primary)]"
               >
                 <X size={16} />
               </button>
             </div>
 
-            <div className="flex-1 overflow-y-auto p-5 space-y-4 text-xs">
-              <dl className="space-y-2.5">
-                <div className="flex justify-between border-b border-[var(--border)] pb-2">
+            <div className="flex-1 overflow-y-auto p-6 space-y-5 text-xs">
+              <dl className="space-y-3">
+                <div className="flex justify-between border-b border-[var(--divider)] pb-2.5">
                   <dt className="text-[var(--text-muted)]">Host Status</dt>
                   <dd>
                     <StatusBadge value={selectedOrganism.host_status} variant="host" />
                   </dd>
                 </div>
-                <div className="flex justify-between border-b border-[var(--border)] pb-2">
+                <div className="flex justify-between border-b border-[var(--divider)] pb-2.5">
                   <dt className="text-[var(--text-muted)]">Host Species</dt>
                   <dd className="italic text-[var(--text-primary)]">
                     {selectedOrganism.species_name}
                   </dd>
                 </div>
-                <div className="flex justify-between border-b border-[var(--border)] pb-2">
+                <div className="flex justify-between border-b border-[var(--divider)] pb-2.5">
                   <dt className="text-[var(--text-muted)]">Pathogen</dt>
                   <dd className="italic text-[var(--text-primary)]">
                     {selectedOrganism.pathogen_name ?? 'None'}
                   </dd>
                 </div>
-                <div className="flex justify-between border-b border-[var(--border)] pb-2">
+                <div className="flex justify-between border-b border-[var(--divider)] pb-2.5">
                   <dt className="text-[var(--text-muted)]">Specimen Type</dt>
                   <dd className="capitalize text-[var(--text-primary)]">
                     {selectedOrganism.specimen_type ?? '—'}
                   </dd>
                 </div>
-                <div className="flex justify-between border-b border-[var(--border)] pb-2">
+                <div className="flex justify-between border-b border-[var(--divider)] pb-2.5">
                   <dt className="text-[var(--text-muted)]">Collection Date</dt>
                   <dd className="font-mono tabular-nums text-[var(--text-primary)]">
                     {selectedOrganism.collection_date ?? '—'}
                   </dd>
                 </div>
-                <div className="flex justify-between border-b border-[var(--border)] pb-2">
+                <div className="flex justify-between border-b border-[var(--divider)] pb-2.5">
                   <dt className="text-[var(--text-muted)]">Site / Province</dt>
                   <dd className="text-[var(--text-primary)]">
                     {selectedOrganism.site_name
@@ -401,7 +397,7 @@ export function OrganismsPage() {
               </dl>
 
               {selectedOrganism.notes ? (
-                <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] p-3 space-y-1">
+                <div className="rounded-2xl bg-[var(--bg-fill)] p-4 space-y-1">
                   <div className="font-medium text-[var(--text-primary)]">Notes</div>
                   <p className="leading-relaxed text-[var(--text-secondary)]">
                     {selectedOrganism.notes}
@@ -413,7 +409,7 @@ export function OrganismsPage() {
                 <Link
                   to={`/app/sequences?pathogen=${encodeURIComponent(selectedOrganism.pathogen_name)}`}
                   onClick={() => setSelectedOrganism(null)}
-                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-md bg-[var(--accent)] px-4 py-2 font-semibold text-[var(--accent-ink)] hover:bg-[var(--accent-hover)]"
+                  className="luma-btn-primary inline-flex w-full items-center justify-center gap-1.5 px-4 py-2.5 font-semibold"
                 >
                   Browse {getPathogenShortCode(selectedOrganism.pathogen_name)} reference sequences
                   <ArrowRight size={14} />

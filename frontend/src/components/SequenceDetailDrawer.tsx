@@ -165,20 +165,21 @@ export function SequenceDetailDrawer({ sequenceId, onClose }: SequenceDetailDraw
 
   return (
     <div
-      className="fixed inset-0 z-50 flex justify-end bg-slate-950/45 backdrop-blur-[1px]"
+      className="fixed inset-0 z-50 flex justify-end bg-black/50 backdrop-blur-[2px]"
       onClick={onClose}
       role="dialog"
       aria-modal="true"
       aria-labelledby="drawer-accession-title"
     >
       <div
-        className="flex h-full w-full max-w-2xl flex-col border-l border-[var(--border)] bg-[var(--bg-surface)] shadow-xl"
+        className="flex h-full w-full max-w-2xl flex-col bg-[var(--bg-elevated)] sm:rounded-l-3xl"
+        style={{ boxShadow: 'var(--shadow-luma-lg)' }}
         onClick={(e) => e.stopPropagation()}
       >
         {/* Header */}
-        <div className="flex items-start justify-between gap-4 border-b border-[var(--border)] px-5 py-4">
+        <div className="flex items-start justify-between gap-4 border-b border-[var(--divider)] px-6 py-5">
           <div className="min-w-0">
-            <div className="flex flex-wrap items-center gap-2">
+            <div className="flex flex-wrap items-center gap-2.5">
               <h2
                 id="drawer-accession-title"
                 className="font-mono text-lg font-semibold text-[var(--text-primary)]"
@@ -186,7 +187,7 @@ export function SequenceDetailDrawer({ sequenceId, onClose }: SequenceDetailDraw
                 {accession || `Sequence #${sequenceId}`}
               </h2>
               <StatusBadge value={qcStatus} variant="qc" />
-              <span className="rounded border border-[var(--border)] px-2 py-0.5 text-[11px] font-medium text-[var(--text-secondary)]">
+              <span className="text-xs text-[var(--text-muted)]">
                 {lengthVal >= 1000 ? 'Genome-scale' : 'Fragment'}
               </span>
             </div>
@@ -194,7 +195,9 @@ export function SequenceDetailDrawer({ sequenceId, onClose }: SequenceDetailDraw
               {pathogenName ? (
                 <>
                   <span className="italic">{pathogenName}</span>
-                  <span className="mx-1.5 text-[var(--text-muted)]">({getPathogenShortCode(pathogenName)})</span>
+                  <span className="mx-1.5 font-mono text-[var(--text-muted)]">
+                    ({getPathogenShortCode(pathogenName)})
+                  </span>
                 </>
               ) : (
                 'Unspecified pathogen'
@@ -213,14 +216,14 @@ export function SequenceDetailDrawer({ sequenceId, onClose }: SequenceDetailDraw
             type="button"
             onClick={onClose}
             aria-label="Close sequence inspector"
-            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[var(--border)] text-[var(--text-secondary)] hover:border-[var(--border-strong)] hover:text-[var(--text-primary)]"
+            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-[var(--bg-fill)] text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-fill-hover)] hover:text-[var(--text-primary)]"
           >
             <X size={16} />
           </button>
         </div>
 
         {/* Action toolbar */}
-        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] bg-[var(--bg-subtle)] px-5 py-2.5">
+        <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--divider)] px-6 py-3">
           <span className="text-xs text-[var(--text-muted)]">
             NCBI GenBank reference sequence
           </span>
@@ -230,15 +233,15 @@ export function SequenceDetailDrawer({ sequenceId, onClose }: SequenceDetailDraw
                 <button
                   type="button"
                   onClick={handleCopyFasta}
-                  className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)]"
+                  className="luma-btn-secondary inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium"
                 >
-                  {copiedFasta ? <Check size={13} /> : <Copy size={13} />}
+                  {copiedFasta ? <Check size={13} className="text-[var(--accent)]" /> : <Copy size={13} />}
                   {copiedFasta ? 'Copied' : 'Copy FASTA'}
                 </button>
                 <button
                   type="button"
                   onClick={handleDownloadFasta}
-                  className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)]"
+                  className="luma-btn-secondary inline-flex items-center gap-1.5 px-3 py-1.5 text-xs font-medium"
                 >
                   <Download size={13} />
                   Download .fasta
@@ -250,7 +253,7 @@ export function SequenceDetailDrawer({ sequenceId, onClose }: SequenceDetailDraw
                 href={`https://www.ncbi.nlm.nih.gov/nuccore/${encodeURIComponent(accession)}`}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1 rounded-md border border-[var(--border)] bg-[var(--bg-surface)] px-2.5 py-1 text-xs font-medium text-[var(--accent)] hover:border-[var(--border-strong)]"
+                className="luma-btn-secondary inline-flex items-center gap-1 px-3 py-1.5 text-xs font-medium text-[var(--accent)]"
               >
                 NCBI GenBank
                 <ExternalLink size={12} />
@@ -260,43 +263,35 @@ export function SequenceDetailDrawer({ sequenceId, onClose }: SequenceDetailDraw
         </div>
 
         {/* Body */}
-        <div className="flex-1 overflow-y-auto px-5 py-4 space-y-5">
+        <div className="flex-1 overflow-y-auto px-6 py-5 space-y-6">
           {description ? (
             <p className="text-sm leading-relaxed text-[var(--text-primary)]">
               {description}
             </p>
           ) : null}
 
-          {/* Metrics Grid */}
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
-            <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] p-3">
-              <div className="text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
-                Length
-              </div>
+          {/* Clean Borderless Metrics Strip */}
+          <div className="grid grid-cols-2 gap-4 rounded-2xl bg-[var(--bg-fill)] p-4 sm:grid-cols-4">
+            <div>
+              <div className="text-[11px] font-medium text-[var(--text-muted)]">Length</div>
               <div className="mt-1 font-mono text-sm font-semibold tabular-nums text-[var(--text-primary)]">
                 {lengthVal.toLocaleString()} bp
               </div>
             </div>
-            <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] p-3">
-              <div className="text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
-                GC Content
-              </div>
+            <div>
+              <div className="text-[11px] font-medium text-[var(--text-muted)]">GC Content</div>
               <div className="mt-1 font-mono text-sm font-semibold tabular-nums text-[var(--text-primary)]">
                 {gcVal !== null ? `${gcVal.toFixed(2)}%` : '—'}
               </div>
             </div>
-            <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] p-3">
-              <div className="text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
-                Molecule
-              </div>
+            <div>
+              <div className="text-[11px] font-medium text-[var(--text-muted)]">Molecule</div>
               <div className="mt-1 font-mono text-sm font-semibold text-[var(--text-primary)]">
                 {detail?.sequence_type ?? summary?.sequence_type ?? '—'}
               </div>
             </div>
-            <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] p-3">
-              <div className="text-[11px] uppercase tracking-wider text-[var(--text-muted)]">
-                Retrieved
-              </div>
+            <div>
+              <div className="text-[11px] font-medium text-[var(--text-muted)]">Retrieved</div>
               <div className="mt-1 font-mono text-sm font-semibold tabular-nums text-[var(--text-primary)]">
                 {(detail?.retrieved_at ?? summary?.retrieved_at)?.slice(0, 10) ?? '—'}
               </div>
@@ -304,47 +299,47 @@ export function SequenceDetailDrawer({ sequenceId, onClose }: SequenceDetailDraw
           </div>
 
           {loading ? (
-            <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] p-6 text-center text-sm text-[var(--text-secondary)]">
+            <div className="rounded-2xl bg-[var(--bg-fill)] p-6 text-center text-sm text-[var(--text-secondary)]">
               Loading full GenBank record and raw sequence...
             </div>
           ) : error ? (
-            <div className="rounded-lg border border-rose-300 dark:border-rose-800 bg-[var(--bg-surface)] p-4 text-sm text-rose-700 dark:text-rose-400">
+            <div className="rounded-2xl bg-rose-500/10 p-4 text-sm text-rose-700 dark:text-rose-300">
               {error}
             </div>
           ) : detail ? (
             <>
               {/* Source provenance metadata */}
-              <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] p-4">
+              <div className="space-y-3">
                 <div className="flex flex-wrap items-center justify-between gap-2">
-                  <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                  <h3 className="text-xs font-semibold text-[var(--text-primary)]">
                     GenBank Source Metadata
                   </h3>
                   <span className="text-[11px] text-[var(--text-muted)]">
                     Parsed from GenBank source qualifiers
                   </span>
                 </div>
-                <dl className="mt-3 grid grid-cols-1 gap-x-6 gap-y-2 text-xs sm:grid-cols-2">
-                  <div className="flex justify-between gap-2 border-b border-[var(--border)] pb-1.5">
-                    <dt className="text-[var(--text-muted)]">Origin / Country</dt>
-                    <dd className="font-medium text-[var(--text-primary)] text-right">
+                <dl className="grid grid-cols-1 gap-x-8 gap-y-2.5 text-xs sm:grid-cols-2">
+                  <div className="flex justify-between gap-3 border-b border-[var(--divider)] pb-2">
+                    <dt className="shrink-0 text-[var(--text-muted)]">Origin / Country</dt>
+                    <dd className="min-w-0 break-words text-right font-medium text-[var(--text-primary)]">
                       {sourceMeta.origin ?? 'Unspecified in GenBank'}
                     </dd>
                   </div>
-                  <div className="flex justify-between gap-2 border-b border-[var(--border)] pb-1.5">
-                    <dt className="text-[var(--text-muted)]">Isolate / Strain</dt>
-                    <dd className="font-mono text-[var(--text-primary)] text-right">
+                  <div className="flex justify-between gap-3 border-b border-[var(--divider)] pb-2">
+                    <dt className="shrink-0 text-[var(--text-muted)]">Isolate / Strain</dt>
+                    <dd className="min-w-0 break-all text-right font-mono text-[var(--text-primary)]">
                       {sourceMeta.isolate ?? sourceMeta.strain ?? '—'}
                     </dd>
                   </div>
-                  <div className="flex justify-between gap-2 border-b border-[var(--border)] pb-1.5">
-                    <dt className="text-[var(--text-muted)]">GenBank Host</dt>
-                    <dd className="text-[var(--text-primary)] text-right">
+                  <div className="flex justify-between gap-3 border-b border-[var(--divider)] pb-2">
+                    <dt className="shrink-0 text-[var(--text-muted)]">GenBank Host</dt>
+                    <dd className="min-w-0 break-words text-right text-[var(--text-primary)]">
                       {sourceMeta.host ?? '—'}
                     </dd>
                   </div>
-                  <div className="flex justify-between gap-2 border-b border-[var(--border)] pb-1.5">
-                    <dt className="text-[var(--text-muted)]">Collection Date</dt>
-                    <dd className="font-mono text-[var(--text-primary)] text-right">
+                  <div className="flex justify-between gap-3 border-b border-[var(--divider)] pb-2">
+                    <dt className="shrink-0 text-[var(--text-muted)]">Collection Date</dt>
+                    <dd className="min-w-0 break-words text-right font-mono text-[var(--text-primary)]">
                       {sourceMeta.collectionDate ?? '—'}
                     </dd>
                   </div>
@@ -353,24 +348,24 @@ export function SequenceDetailDrawer({ sequenceId, onClose }: SequenceDetailDraw
 
               {/* Nucleotide composition */}
               {composition.total > 0 ? (
-                <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] p-4">
+                <div className="space-y-2.5">
                   <div className="flex items-center justify-between">
-                    <h3 className="text-xs font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+                    <h3 className="text-xs font-semibold text-[var(--text-primary)]">
                       Nucleotide Composition
                     </h3>
                     <span className="font-mono text-xs tabular-nums text-[var(--text-secondary)]">
                       {composition.total.toLocaleString()} nt
                     </span>
                   </div>
-                  <div className="mt-2.5 flex h-2.5 w-full overflow-hidden rounded-full border border-[var(--border)] bg-[var(--bg-subtle)]">
+                  <div className="flex h-2 w-full overflow-hidden rounded-full bg-[var(--bg-fill)]">
                     <div
                       style={{ width: `${(composition.a / composition.total) * 100}%` }}
-                      className="bg-slate-400 dark:bg-slate-500"
+                      className="bg-zinc-400 dark:bg-zinc-500"
                       title={`A: ${composition.a.toLocaleString()}`}
                     />
                     <div
                       style={{ width: `${(composition.t / composition.total) * 100}%` }}
-                      className="bg-slate-300 dark:bg-slate-600"
+                      className="bg-zinc-300 dark:bg-zinc-600"
                       title={`T/U: ${composition.t.toLocaleString()}`}
                     />
                     <div
@@ -384,21 +379,26 @@ export function SequenceDetailDrawer({ sequenceId, onClose }: SequenceDetailDraw
                       title={`C: ${composition.c.toLocaleString()}`}
                     />
                   </div>
-                  <div className="mt-2.5 grid grid-cols-2 gap-2 text-xs font-mono tabular-nums sm:grid-cols-5">
-                    <div className="text-[var(--text-secondary)]">
+                  <div className="grid grid-cols-2 gap-2 text-xs font-mono tabular-nums sm:grid-cols-5">
+                    <div className="inline-flex items-center gap-1.5 text-[var(--text-secondary)]">
+                      <span className="h-2 w-2 rounded-full bg-zinc-400 dark:bg-zinc-500" />
                       A {((composition.a / composition.total) * 100).toFixed(1)}%
                     </div>
-                    <div className="text-[var(--text-secondary)]">
+                    <div className="inline-flex items-center gap-1.5 text-[var(--text-secondary)]">
+                      <span className="h-2 w-2 rounded-full bg-zinc-300 dark:bg-zinc-600" />
                       T {((composition.t / composition.total) * 100).toFixed(1)}%
                     </div>
-                    <div className="text-[var(--text-primary)] font-medium">
+                    <div className="inline-flex items-center gap-1.5 font-medium text-[var(--text-primary)]">
+                      <span className="h-2 w-2 rounded-full bg-teal-700 dark:bg-teal-400" />
                       G {((composition.g / composition.total) * 100).toFixed(1)}%
                     </div>
-                    <div className="text-[var(--text-primary)] font-medium">
+                    <div className="inline-flex items-center gap-1.5 font-medium text-[var(--text-primary)]">
+                      <span className="h-2 w-2 rounded-full bg-teal-500 dark:bg-teal-600" />
                       C {((composition.c / composition.total) * 100).toFixed(1)}%
                     </div>
-                    <div className="text-[var(--text-muted)]">
-                      N/Other {((composition.other / composition.total) * 100).toFixed(1)}%
+                    <div className="inline-flex items-center gap-1.5 text-[var(--text-muted)]">
+                      <span className="h-2 w-2 rounded-full bg-[var(--text-muted)] opacity-50" />
+                      N {((composition.other / composition.total) * 100).toFixed(1)}%
                     </div>
                   </div>
                 </div>
@@ -406,14 +406,14 @@ export function SequenceDetailDrawer({ sequenceId, onClose }: SequenceDetailDraw
 
               {/* Tabs */}
               <div>
-                <div className="flex gap-1 border-b border-[var(--border)]">
+                <div className="luma-segmented inline-flex gap-1">
                   <button
                     type="button"
                     onClick={() => setActiveTab('annotations')}
-                    className={`border-b-2 px-3 py-2 text-xs font-medium transition-colors ${
+                    className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
                       activeTab === 'annotations'
-                        ? 'border-[var(--accent)] text-[var(--text-primary)]'
-                        : 'border-transparent text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+                        ? 'luma-segment-active'
+                        : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                     }`}
                   >
                     Annotations ({features.length})
@@ -421,10 +421,10 @@ export function SequenceDetailDrawer({ sequenceId, onClose }: SequenceDetailDraw
                   <button
                     type="button"
                     onClick={() => setActiveTab('fasta')}
-                    className={`border-b-2 px-3 py-2 text-xs font-medium transition-colors ${
+                    className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
                       activeTab === 'fasta'
-                        ? 'border-[var(--accent)] text-[var(--text-primary)]'
-                        : 'border-transparent text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+                        ? 'luma-segment-active'
+                        : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                     }`}
                   >
                     FASTA Sequence
@@ -432,27 +432,27 @@ export function SequenceDetailDrawer({ sequenceId, onClose }: SequenceDetailDraw
                   <button
                     type="button"
                     onClick={() => setActiveTab('qc')}
-                    className={`border-b-2 px-3 py-2 text-xs font-medium transition-colors ${
+                    className={`rounded-lg px-3 py-1.5 text-xs font-medium transition-colors ${
                       activeTab === 'qc'
-                        ? 'border-[var(--accent)] text-[var(--text-primary)]'
-                        : 'border-transparent text-[var(--text-muted)] hover:text-[var(--text-primary)]'
+                        ? 'luma-segment-active'
+                        : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                     }`}
                   >
-                    QC & Context ({linkedQc.length})
+                    QC &amp; Context ({linkedQc.length})
                   </button>
                 </div>
 
                 {activeTab === 'annotations' ? (
-                  <div className="mt-3 space-y-3">
+                  <div className="mt-4 space-y-3">
                     {featureTypes.length > 0 ? (
                       <div className="flex flex-wrap items-center gap-1.5">
                         <button
                           type="button"
                           onClick={() => setFeatureTypeFilter('all')}
-                          className={`rounded border px-2 py-0.5 text-xs ${
+                          className={`rounded-full px-3 py-1 text-xs font-medium transition-colors ${
                             featureTypeFilter === 'all'
-                              ? 'border-[var(--accent)] text-[var(--accent)]'
-                              : 'border-[var(--border)] text-[var(--text-secondary)]'
+                              ? 'bg-[var(--bg-fill-active)] text-[var(--text-primary)]'
+                              : 'bg-[var(--bg-fill)] text-[var(--text-secondary)] hover:bg-[var(--bg-fill-hover)]'
                           }`}
                         >
                           All ({features.length})
@@ -462,10 +462,10 @@ export function SequenceDetailDrawer({ sequenceId, onClose }: SequenceDetailDraw
                             key={type}
                             type="button"
                             onClick={() => setFeatureTypeFilter(type)}
-                            className={`rounded border px-2 py-0.5 font-mono text-xs ${
+                            className={`rounded-full px-3 py-1 font-mono text-xs transition-colors ${
                               featureTypeFilter === type
-                                ? 'border-[var(--accent)] text-[var(--accent)]'
-                                : 'border-[var(--border)] text-[var(--text-secondary)]'
+                                ? 'bg-[var(--bg-fill-active)] font-medium text-[var(--text-primary)]'
+                                : 'bg-[var(--bg-fill)] text-[var(--text-secondary)] hover:bg-[var(--bg-fill-hover)]'
                             }`}
                           >
                             {type}
@@ -475,33 +475,36 @@ export function SequenceDetailDrawer({ sequenceId, onClose }: SequenceDetailDraw
                     ) : null}
 
                     {filteredFeatures.length === 0 ? (
-                      <div className="rounded-lg border border-[var(--border)] p-4 text-xs text-[var(--text-muted)]">
+                      <div className="rounded-2xl bg-[var(--bg-fill)] p-4 text-xs text-[var(--text-muted)]">
                         No feature annotations recorded for this sequence.
                       </div>
                     ) : (
-                      <div className="overflow-x-auto rounded-lg border border-[var(--border)]">
+                      <div className="overflow-x-auto rounded-2xl bg-[var(--bg-surface)]">
                         <table className="w-full border-collapse text-left text-xs">
                           <thead>
-                            <tr className="border-b border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--text-muted)]">
-                              <th className="px-3 py-2 font-medium">Type</th>
-                              <th className="px-3 py-2 font-medium">Location</th>
-                              <th className="px-3 py-2 font-medium">Qualifiers</th>
+                            <tr className="border-b border-[var(--divider)] text-[var(--text-muted)]">
+                              <th className="px-3 py-2.5 font-medium">Type</th>
+                              <th className="px-3 py-2.5 font-medium">Location</th>
+                              <th className="px-3 py-2.5 font-medium">Qualifiers</th>
                             </tr>
                           </thead>
-                          <tbody className="divide-y divide-[var(--border)]">
+                          <tbody className="divide-y divide-[var(--divider)]">
                             {filteredFeatures.map((feat, idx) => {
                               const entries = Object.entries(feat.qualifiers ?? {}).filter(
                                 ([k]) => k !== 'translation'
                               );
                               return (
-                                <tr key={`${feat.type}-${idx}`} className="align-top">
-                                  <td className="px-3 py-2 font-mono font-medium text-[var(--text-primary)] whitespace-nowrap">
+                                <tr
+                                  key={`${feat.type}-${idx}`}
+                                  className="align-top transition-colors hover:bg-[var(--bg-fill)]"
+                                >
+                                  <td className="px-3 py-2.5 font-mono font-medium text-[var(--text-primary)] whitespace-nowrap">
                                     {feat.type}
                                   </td>
-                                  <td className="px-3 py-2 font-mono text-[var(--text-secondary)] whitespace-nowrap">
+                                  <td className="px-3 py-2.5 font-mono text-[var(--text-secondary)] whitespace-nowrap">
                                     {feat.location}
                                   </td>
-                                  <td className="px-3 py-2 text-[var(--text-secondary)] space-y-1">
+                                  <td className="px-3 py-2.5 text-[var(--text-secondary)] space-y-1">
                                     {entries.length === 0 ? (
                                       <span className="text-[var(--text-muted)]">—</span>
                                     ) : (
@@ -526,14 +529,14 @@ export function SequenceDetailDrawer({ sequenceId, onClose }: SequenceDetailDraw
                 ) : null}
 
                 {activeTab === 'fasta' ? (
-                  <div className="mt-3 space-y-2">
+                  <div className="mt-4 space-y-2.5">
                     {!fullFasta ? (
-                      <div className="rounded-lg border border-[var(--border)] p-4 text-xs text-[var(--text-muted)]">
+                      <div className="rounded-2xl bg-[var(--bg-fill)] p-4 text-xs text-[var(--text-muted)]">
                         No raw nucleotide sequence available for this record.
                       </div>
                     ) : (
                       <>
-                        <div className="overflow-x-auto rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] p-3 font-mono text-xs leading-relaxed text-[var(--text-primary)]">
+                        <div className="overflow-x-auto rounded-2xl bg-[var(--bg-fill)] p-4 font-mono text-xs leading-relaxed text-[var(--text-primary)]">
                           {displayedFastaLines.map((line, i) => (
                             <div key={i} className="whitespace-pre">
                               {i === 0 ? (
@@ -553,7 +556,7 @@ export function SequenceDetailDrawer({ sequenceId, onClose }: SequenceDetailDraw
                           <div className="flex items-center justify-between text-xs text-[var(--text-secondary)]">
                             <span>
                               Showing {displayedFastaLines.length.toLocaleString()} of{' '}
-                              {fastaLines.length.toLocaleString()} FASTA lines. Copy or Download exports the complete record.
+                              {fastaLines.length.toLocaleString()} FASTA lines.
                             </span>
                             <button
                               type="button"
@@ -570,16 +573,16 @@ export function SequenceDetailDrawer({ sequenceId, onClose }: SequenceDetailDraw
                 ) : null}
 
                 {activeTab === 'qc' ? (
-                  <div className="mt-3 space-y-3">
+                  <div className="mt-4 space-y-3">
                     {linkedQc.length === 0 ? (
-                      <div className="rounded-lg border border-[var(--border)] p-4 text-xs text-[var(--text-muted)]">
+                      <div className="rounded-2xl bg-[var(--bg-fill)] p-4 text-xs text-[var(--text-muted)]">
                         No quality control records linked to this sequence yet.
                       </div>
                     ) : (
                       linkedQc.map((q) => (
                         <div
                           key={q.qc_id}
-                          className="rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] p-4 text-xs space-y-2"
+                          className="rounded-2xl bg-[var(--bg-fill)] p-4 text-xs space-y-2.5"
                         >
                           <div className="flex items-center justify-between">
                             <span className="font-mono font-medium text-[var(--text-primary)]">
@@ -613,9 +616,9 @@ export function SequenceDetailDrawer({ sequenceId, onClose }: SequenceDetailDraw
                         </div>
                       ))
                     )}
-                    <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-subtle)] p-3 text-xs text-[var(--text-secondary)]">
-                      Linked organism record ID: <span className="font-mono">#{detail.organism_id}</span>. In the current prototype pipeline, reference sequences from NCBI are attached to a representative host-pathogen pair rather than sequenced directly from field specimens.
-                    </div>
+                    <p className="text-xs leading-relaxed text-[var(--text-muted)]">
+                      Linked organism record #{detail.organism_id}. Reference sequences from NCBI are attached to a representative host-pathogen pair rather than sequenced directly from field specimens.
+                    </p>
                   </div>
                 ) : null}
               </div>

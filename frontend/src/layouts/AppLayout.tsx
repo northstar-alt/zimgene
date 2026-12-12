@@ -1,5 +1,19 @@
-import { useCallback, useState, type FormEvent } from 'react';
-import { ExternalLink, Menu, RotateCw, Search, X } from 'lucide-react';
+import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
+import {
+  ArrowLeft,
+  BookOpen,
+  Bug,
+  Dna,
+  ExternalLink,
+  FileText,
+  LayoutDashboard,
+  MapPin,
+  Menu,
+  RotateCw,
+  Search,
+  ShieldCheck,
+  X,
+} from 'lucide-react';
 import { Link, NavLink, Outlet, useNavigate, useOutletContext } from 'react-router-dom';
 import { BrandMark } from '../components/BrandMark';
 import { ConnectionBanner } from '../components/ConnectionBanner';
@@ -25,6 +39,7 @@ export function AppLayout() {
   const [sidebarOpen, setSidebarOpen] = useState(false);
   const [quickSearch, setQuickSearch] = useState('');
   const [selectedSequenceId, setSelectedSequenceId] = useState<number | null>(null);
+  const searchInputRef = useRef<HTMLInputElement | null>(null);
 
   const openSequenceDrawer = useCallback((sequenceId: number) => {
     setSelectedSequenceId(sequenceId);
@@ -32,6 +47,26 @@ export function AppLayout() {
 
   const closeSequenceDrawer = useCallback(() => {
     setSelectedSequenceId(null);
+  }, []);
+
+  useEffect(() => {
+    const onKeyDown = (e: KeyboardEvent) => {
+      if (e.key !== '/' || e.metaKey || e.ctrlKey || e.altKey) return;
+      const target = e.target as HTMLElement | null;
+      if (
+        target &&
+        (target.tagName === 'INPUT' ||
+          target.tagName === 'TEXTAREA' ||
+          target.tagName === 'SELECT' ||
+          target.isContentEditable)
+      ) {
+        return;
+      }
+      e.preventDefault();
+      searchInputRef.current?.focus();
+    };
+    window.addEventListener('keydown', onKeyDown);
+    return () => window.removeEventListener('keydown', onKeyDown);
   }, []);
 
   const handleGlobalSearch = (e: FormEvent) => {
@@ -46,84 +81,105 @@ export function AppLayout() {
   };
 
   const navItems = [
-    { to: '/app', label: 'Dashboard', end: true, count: null },
-    { to: '/app/sequences', label: 'Sequences', end: false, count: stats.counts.sequences },
-    { to: '/app/organisms', label: 'Specimens', end: false, count: stats.counts.organisms },
+    { to: '/app', label: 'Dashboard', icon: LayoutDashboard, end: true, count: null },
+    { to: '/app/sequences', label: 'Sequences', icon: Dna, end: false, count: stats.counts.sequences },
+    { to: '/app/organisms', label: 'Specimens', icon: Bug, end: false, count: stats.counts.organisms },
     {
       to: '/app/catalog',
       label: 'Taxa Catalog',
+      icon: BookOpen,
       end: false,
       count: stats.counts.pathogens + stats.counts.species,
     },
-    { to: '/app/sites', label: 'Collection Sites', end: false, count: stats.counts.collection_sites },
-    { to: '/app/qc', label: 'Quality Control', end: false, count: stats.counts.qc },
+    { to: '/app/sites', label: 'Collection Sites', icon: MapPin, end: false, count: stats.counts.collection_sites },
+    { to: '/app/qc', label: 'Quality Control', icon: ShieldCheck, end: false, count: stats.counts.qc },
   ];
 
   const navLinkClass = ({ isActive }: { isActive: boolean }) =>
-    `flex items-center justify-between rounded-md px-3 py-2 text-sm font-medium transition-colors ${
+    `group flex items-center justify-between rounded-xl px-3 py-2 text-[13.5px] transition-colors ${
       isActive
-        ? 'bg-[var(--bg-subtle)] text-[var(--accent)]'
-        : 'text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]'
+        ? 'bg-[var(--bg-fill-active)] font-semibold text-[var(--text-primary)]'
+        : 'font-medium text-[var(--text-secondary)] hover:bg-[var(--bg-fill)] hover:text-[var(--text-primary)]'
     }`;
 
   const sidebarContent = (
-    <div className="flex h-full flex-col justify-between">
+    <div className="flex h-full flex-col justify-between py-4">
       <div className="space-y-6">
-        <div className="flex h-14 items-center justify-between border-b border-[var(--border)] px-4">
+        <div className="flex h-10 items-center justify-between px-5">
           <BrandMark to="/" subtitle="Explorer" />
           <button
             type="button"
             onClick={() => setSidebarOpen(false)}
             aria-label="Close sidebar"
-            className="inline-flex h-7 w-7 items-center justify-center rounded border border-[var(--border)] text-[var(--text-secondary)] lg:hidden"
+            className="inline-flex h-8 w-8 items-center justify-center rounded-full text-[var(--text-secondary)] hover:bg-[var(--bg-fill)] lg:hidden"
           >
-            <X size={15} />
+            <X size={16} />
           </button>
         </div>
 
         <nav className="space-y-1 px-3" aria-label="Database sections">
-          {navItems.map((item) => (
-            <NavLink
-              key={item.to}
-              to={item.to}
-              end={item.end}
-              onClick={() => setSidebarOpen(false)}
-              className={navLinkClass}
-            >
-              <span>{item.label}</span>
-              {item.count !== null && status === 'ready' ? (
-                <span className="font-mono text-[11px] tabular-nums text-[var(--text-muted)]">
-                  {item.count}
-                </span>
-              ) : null}
-            </NavLink>
-          ))}
+          {navItems.map((item) => {
+            const Icon = item.icon;
+            return (
+              <NavLink
+                key={item.to}
+                to={item.to}
+                end={item.end}
+                onClick={() => setSidebarOpen(false)}
+                className={navLinkClass}
+              >
+                {({ isActive }) => (
+                  <>
+                    <span className="flex min-w-0 items-center gap-2.5">
+                      <Icon
+                        size={16}
+                        strokeWidth={isActive ? 2 : 1.75}
+                        className={
+                          isActive
+                            ? 'shrink-0 text-[var(--text-primary)]'
+                            : 'shrink-0 text-[var(--text-muted)] transition-colors group-hover:text-[var(--text-primary)]'
+                        }
+                      />
+                      <span className="truncate">{item.label}</span>
+                    </span>
+                    {item.count !== null && status === 'ready' ? (
+                      <span className="ml-2 font-mono text-[11px] tabular-nums text-[var(--text-muted)]">
+                        {item.count}
+                      </span>
+                    ) : null}
+                  </>
+                )}
+              </NavLink>
+            );
+          })}
         </nav>
       </div>
 
-      <div className="border-t border-[var(--border)] px-3 py-4 space-y-1 text-xs">
+      <div className="space-y-0.5 border-t border-[var(--divider)] px-3 pt-4 text-[13px]">
         <Link
           to="/about"
           onClick={() => setSidebarOpen(false)}
-          className="block rounded-md px-3 py-1.5 text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
+          className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-fill)] hover:text-[var(--text-primary)]"
         >
-          Methodology
+          <FileText size={15} className="text-[var(--text-muted)]" />
+          <span>Methodology</span>
         </Link>
         <a
           href={API_DOCS_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="flex items-center justify-between rounded-md px-3 py-1.5 text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
+          className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-fill)] hover:text-[var(--text-primary)]"
         >
+          <ExternalLink size={15} className="text-[var(--text-muted)]" />
           <span>API Docs</span>
-          <ExternalLink size={12} />
         </a>
         <Link
           to="/"
           onClick={() => setSidebarOpen(false)}
-          className="block rounded-md px-3 py-1.5 text-[var(--text-secondary)] hover:bg-[var(--bg-subtle)] hover:text-[var(--text-primary)]"
+          className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-fill)] hover:text-[var(--text-primary)]"
         >
-          Back to Home
+          <ArrowLeft size={15} className="text-[var(--text-muted)]" />
+          <span>Back to Home</span>
         </Link>
       </div>
     </div>
@@ -132,18 +188,19 @@ export function AppLayout() {
   return (
     <div className="flex min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)]">
       {/* Desktop persistent sidebar */}
-      <aside className="hidden w-60 shrink-0 border-r border-[var(--border)] bg-[var(--bg-surface)] lg:block">
+      <aside className="hidden w-60 shrink-0 border-r border-[var(--divider)] lg:block">
         <div className="sticky top-0 h-screen overflow-y-auto">{sidebarContent}</div>
       </aside>
 
       {/* Mobile slide-over sidebar */}
       {sidebarOpen ? (
         <div
-          className="fixed inset-0 z-40 flex bg-slate-950/45 lg:hidden"
+          className="fixed inset-0 z-40 flex bg-black/50 backdrop-blur-[2px] lg:hidden"
           onClick={() => setSidebarOpen(false)}
         >
           <aside
-            className="h-full w-64 border-r border-[var(--border)] bg-[var(--bg-surface)]"
+            className="h-full w-64 bg-[var(--bg-elevated)]"
+            style={{ boxShadow: 'var(--shadow-luma-lg)' }}
             onClick={(e) => e.stopPropagation()}
           >
             {sidebarContent}
@@ -153,13 +210,13 @@ export function AppLayout() {
 
       {/* Main workspace column */}
       <div className="flex min-w-0 flex-1 flex-col">
-        <header className="sticky top-0 z-20 flex h-14 items-center justify-between gap-3 border-b border-[var(--border)] bg-[var(--bg-surface)] px-4 sm:px-6">
+        <header className="sticky top-0 z-20 flex h-16 items-center justify-between gap-3 bg-[var(--bg-surface-translucent)] px-4 backdrop-blur-md sm:px-8">
           <div className="flex min-w-0 flex-1 items-center gap-3">
             <button
               type="button"
               onClick={() => setSidebarOpen(true)}
               aria-label="Open navigation sidebar"
-              className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-md border border-[var(--border)] text-[var(--text-secondary)] lg:hidden"
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[var(--bg-fill)] text-[var(--text-secondary)] hover:bg-[var(--bg-fill-hover)] lg:hidden"
             >
               <Menu size={16} />
             </button>
@@ -167,46 +224,28 @@ export function AppLayout() {
             <form onSubmit={handleGlobalSearch} className="relative w-full max-w-md">
               <Search
                 size={14}
-                className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-[var(--text-muted)]"
+                className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-[var(--text-muted)]"
               />
               <input
+                ref={searchInputRef}
                 type="search"
                 value={quickSearch}
                 onChange={(e) => setQuickSearch(e.target.value)}
                 placeholder="Search accession, pathogen, or host..."
                 aria-label="Global sequence search"
-                className="h-8 w-full rounded-md border border-[var(--border)] bg-[var(--bg-subtle)] pl-8 pr-3 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none"
+                className="luma-input h-9 w-full rounded-full pl-9 pr-4 text-xs placeholder:text-[var(--text-muted)]"
               />
             </form>
           </div>
 
-          <div className="flex shrink-0 items-center gap-2.5">
-            <div className="hidden items-center gap-1.5 text-xs text-[var(--text-muted)] sm:flex">
-              <span
-                className={`h-2 w-2 rounded-full ${
-                  status === 'ready'
-                    ? 'bg-emerald-500'
-                    : status === 'loading'
-                    ? 'bg-amber-500 animate-pulse'
-                    : 'bg-rose-500'
-                }`}
-              />
-              <span>
-                {status === 'ready'
-                  ? 'API Connected'
-                  : status === 'loading'
-                  ? 'Syncing'
-                  : 'Offline'}
-              </span>
-            </div>
-
+          <div className="flex shrink-0 items-center gap-1.5">
             <button
               type="button"
               onClick={refresh}
               disabled={status === 'loading'}
               aria-label="Refresh database records"
               title="Refresh data"
-              className="inline-flex h-8 items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--bg-surface)] px-2.5 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:border-[var(--border-strong)] hover:text-[var(--text-primary)] disabled:opacity-50"
+              className="inline-flex h-8 items-center gap-1.5 rounded-full px-3 text-xs font-medium text-[var(--text-secondary)] transition-colors hover:bg-[var(--bg-fill)] hover:text-[var(--text-primary)] disabled:opacity-50"
             >
               <RotateCw size={13} className={status === 'loading' ? 'animate-spin' : ''} />
               <span className="hidden sm:inline">Refresh</span>
@@ -216,7 +255,7 @@ export function AppLayout() {
           </div>
         </header>
 
-        <main className="mx-auto w-full max-w-7xl flex-1 px-4 py-6 sm:px-6">
+        <main className="mx-auto w-full max-w-6xl flex-1 px-4 pb-12 pt-3 sm:px-8">
           <ConnectionBanner />
           <Outlet
             context={{

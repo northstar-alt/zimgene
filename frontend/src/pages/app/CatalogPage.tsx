@@ -36,7 +36,7 @@ export function CatalogPage() {
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-3">
+      <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight text-[var(--text-primary)]">
             Taxa Catalog
@@ -46,7 +46,7 @@ export function CatalogPage() {
           </p>
         </div>
 
-        <div className="inline-flex rounded-md border border-[var(--border)] bg-[var(--bg-surface)] p-0.5 text-xs">
+        <div className="luma-segmented inline-flex gap-0.5 text-xs">
           {[
             { id: 'all', label: 'All Taxa' },
             { id: 'pathogens', label: `Pathogens (${pathogens.length})` },
@@ -56,9 +56,9 @@ export function CatalogPage() {
               key={opt.id}
               type="button"
               onClick={() => setTab(opt.id as CatalogTab)}
-              className={`rounded px-3 py-1.5 font-medium transition-colors ${
+              className={`rounded-lg px-3 py-1.5 font-medium transition-colors ${
                 tab === opt.id
-                  ? 'bg-[var(--bg-subtle)] text-[var(--accent)]'
+                  ? 'luma-segment-active'
                   : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
             >
@@ -70,12 +70,12 @@ export function CatalogPage() {
 
       {/* Pathogens section */}
       {(tab === 'all' || tab === 'pathogens') && (
-        <section className="space-y-3">
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+        <section className="space-y-3.5">
+          <h2 className="text-sm font-semibold text-[var(--text-primary)]">
             Pathogens ({pathogens.length})
           </h2>
           {status === 'loading' ? (
-            <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] p-6 text-xs text-[var(--text-muted)]">
+            <div className="luma-card p-6 text-xs text-[var(--text-muted)]">
               Loading pathogen catalog...
             </div>
           ) : (
@@ -85,50 +85,52 @@ export function CatalogPage() {
                 return (
                   <div
                     key={p.pathogen_id}
-                    className="flex flex-col justify-between rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] p-5 space-y-4"
+                    className="luma-card-interactive flex flex-col justify-between p-6 space-y-5"
                   >
-                    <div className="space-y-2">
-                      <div className="flex items-center justify-between gap-2">
-                        <span className="font-mono text-xs font-semibold text-[var(--accent)]">
+                    <div className="space-y-3">
+                      <div className="flex items-center justify-between gap-2 text-xs">
+                        <span className="font-mono font-semibold text-[var(--accent)]">
                           {getPathogenShortCode(p.scientific_name)}
                         </span>
-                        <span className="rounded border border-[var(--border)] px-2 py-0.5 text-[11px] capitalize text-[var(--text-secondary)]">
+                        <span className="capitalize text-[var(--text-muted)]">
                           {p.pathogen_type}
                         </span>
                       </div>
+
                       <div>
                         <h3 className="text-base font-semibold italic text-[var(--text-primary)]">
                           {p.scientific_name}
                         </h3>
                         {p.common_name ? (
-                          <p className="text-xs text-[var(--text-secondary)]">{p.common_name}</p>
+                          <p className="mt-0.5 text-xs text-[var(--text-secondary)]">{p.common_name}</p>
                         ) : null}
                       </div>
-                      <div className="grid grid-cols-3 gap-2 pt-1 text-xs">
-                        <div className="rounded border border-[var(--border)] bg-[var(--bg-subtle)] p-2">
-                          <div className="text-[10px] text-[var(--text-muted)]">Sequences</div>
-                          <div className="font-mono font-semibold tabular-nums text-[var(--text-primary)]">
+
+                      <div className="grid grid-cols-3 gap-4 pt-1 text-xs">
+                        <div>
+                          <div className="text-[11px] text-[var(--text-muted)]">Sequences</div>
+                          <div className="mt-0.5 font-mono text-sm font-semibold tabular-nums text-[var(--text-primary)]">
                             {stat?.count ?? 0}
                           </div>
                         </div>
-                        <div className="rounded border border-[var(--border)] bg-[var(--bg-subtle)] p-2">
-                          <div className="text-[10px] text-[var(--text-muted)]">Median GC%</div>
-                          <div className="font-mono font-semibold tabular-nums text-[var(--text-primary)]">
+                        <div>
+                          <div className="text-[11px] text-[var(--text-muted)]">Median GC%</div>
+                          <div className="mt-0.5 font-mono text-sm font-semibold tabular-nums text-[var(--text-primary)]">
                             {stat?.median_gc !== null && stat?.median_gc !== undefined
                               ? `${stat.median_gc.toFixed(1)}%`
                               : '—'}
                           </div>
                         </div>
-                        <div className="rounded border border-[var(--border)] bg-[var(--bg-subtle)] p-2">
-                          <div className="text-[10px] text-[var(--text-muted)]">Max bp</div>
-                          <div className="font-mono font-semibold tabular-nums text-[var(--text-primary)]">
+                        <div>
+                          <div className="text-[11px] text-[var(--text-muted)]">Max bp</div>
+                          <div className="mt-0.5 font-mono text-sm font-semibold tabular-nums text-[var(--text-primary)]">
                             {stat?.max_length ? stat.max_length.toLocaleString() : '—'}
                           </div>
                         </div>
                       </div>
                     </div>
 
-                    <div className="flex items-center justify-between border-t border-[var(--border)] pt-3 text-xs">
+                    <div className="flex items-center justify-between border-t border-[var(--divider)] pt-3.5 text-xs">
                       {p.ncbi_taxon_id ? (
                         <a
                           href={`https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=${p.ncbi_taxon_id}`}
@@ -161,46 +163,46 @@ export function CatalogPage() {
 
       {/* Host species section */}
       {(tab === 'all' || tab === 'species') && (
-        <section className="space-y-3">
-          <h2 className="text-sm font-semibold uppercase tracking-wider text-[var(--text-muted)]">
+        <section className="space-y-3.5">
+          <h2 className="text-sm font-semibold text-[var(--text-primary)]">
             Host Species ({species.length})
           </h2>
-          <div className="overflow-x-auto rounded-lg border border-[var(--border)] bg-[var(--bg-surface)]">
+          <div className="luma-card overflow-x-auto">
             <table className="w-full min-w-[600px] border-collapse text-left text-xs">
               <thead>
-                <tr className="border-b border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--text-muted)]">
-                  <th className="px-4 py-2.5 font-medium">Scientific Name</th>
-                  <th className="px-4 py-2.5 font-medium">Common Name</th>
-                  <th className="px-4 py-2.5 font-medium">Category</th>
-                  <th className="px-4 py-2.5 text-right font-medium">Specimens</th>
-                  <th className="px-4 py-2.5 text-right font-medium">Ref. Sequences</th>
-                  <th className="px-4 py-2.5 text-right font-medium">NCBI Taxon</th>
+                <tr className="border-b border-[var(--divider)] text-[var(--text-muted)]">
+                  <th className="px-5 py-3.5 font-medium">Scientific Name</th>
+                  <th className="px-4 py-3.5 font-medium">Common Name</th>
+                  <th className="px-4 py-3.5 font-medium">Category</th>
+                  <th className="px-4 py-3.5 text-right font-medium">Specimens</th>
+                  <th className="px-4 py-3.5 text-right font-medium">Ref. Sequences</th>
+                  <th className="px-5 py-3.5 text-right font-medium">NCBI Taxon</th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[var(--border)]">
+              <tbody className="divide-y divide-[var(--divider)]">
                 {species.map((s) => {
                   const counts = speciesCounts.get(s.scientific_name) ?? {
                     sequences: 0,
                     organisms: 0,
                   };
                   return (
-                    <tr key={s.species_id} className="hover:bg-[var(--bg-subtle)]">
-                      <td className="px-4 py-3 font-medium italic text-[var(--text-primary)]">
+                    <tr key={s.species_id} className="transition-colors hover:bg-[var(--bg-fill)]">
+                      <td className="px-5 py-3.5 font-medium italic text-[var(--text-primary)]">
                         {s.scientific_name}
                       </td>
-                      <td className="px-4 py-3 text-[var(--text-secondary)]">
+                      <td className="px-4 py-3.5 text-[var(--text-secondary)]">
                         {s.common_name ?? '—'}
                       </td>
-                      <td className="px-4 py-3 capitalize text-[var(--text-secondary)]">
+                      <td className="px-4 py-3.5 capitalize text-[var(--text-secondary)]">
                         {s.category}
                       </td>
-                      <td className="px-4 py-3 text-right font-mono tabular-nums text-[var(--text-primary)]">
+                      <td className="px-4 py-3.5 text-right font-mono tabular-nums text-[var(--text-primary)]">
                         {counts.organisms}
                       </td>
-                      <td className="px-4 py-3 text-right font-mono tabular-nums text-[var(--text-primary)]">
+                      <td className="px-4 py-3.5 text-right font-mono tabular-nums text-[var(--text-primary)]">
                         {counts.sequences}
                       </td>
-                      <td className="px-4 py-3 text-right">
+                      <td className="px-5 py-3.5 text-right">
                         {s.ncbi_taxon_id ? (
                           <a
                             href={`https://www.ncbi.nlm.nih.gov/Taxonomy/Browser/wwwtax.cgi?id=${s.ncbi_taxon_id}`}

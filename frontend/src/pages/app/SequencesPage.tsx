@@ -16,7 +16,6 @@ export function SequencesPage() {
   const { status, sequences, pathogens } = useDatabase();
   const { openSequenceDrawer } = useAppExplorerContext();
 
-  // Read filters from URL
   const q = searchParams.get('q') ?? '';
   const pathogenFilter = searchParams.get('pathogen') ?? '';
   const categoryFilter = searchParams.get('category') ?? '';
@@ -36,7 +35,6 @@ export function SequencesPage() {
     Boolean(minLen || maxLen || minGc || maxGc)
   );
 
-  // Automatically open detail drawer if /app/sequences/:id is visited directly
   useEffect(() => {
     if (!routeIdParam) return;
     const numericId = Number(routeIdParam);
@@ -214,32 +212,31 @@ export function SequencesPage() {
   };
 
   return (
-    <div className="space-y-4">
+    <div className="space-y-5">
       {/* Header */}
-      <div className="flex flex-wrap items-end justify-between gap-3">
+      <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-2xl font-semibold tracking-tight text-[var(--text-primary)]">
             Reference Sequences
           </h1>
           <p className="mt-1 text-sm text-[var(--text-secondary)]">
-            NCBI GenBank nucleotide reference records for Zimbabwe&apos;s tracked livestock and crop pathogens. Click any row to inspect annotations and FASTA sequence.
+            NCBI GenBank nucleotide reference records for tracked livestock and crop pathogens.
           </p>
         </div>
         <button
           type="button"
           onClick={handleExportCsv}
           disabled={sorted.length === 0}
-          className="inline-flex items-center gap-1.5 rounded-md border border-[var(--border)] bg-[var(--bg-surface)] px-3 py-2 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)] disabled:opacity-40"
+          className="luma-btn-secondary inline-flex items-center gap-1.5 px-3.5 py-2 text-xs font-medium disabled:opacity-40"
         >
           <Download size={14} />
           Export CSV ({sorted.length})
         </button>
       </div>
 
-      {/* Filter Card */}
-      <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] p-4 space-y-3">
+      {/* Filter Surface */}
+      <div className="luma-card p-5 space-y-3.5">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-6">
-          {/* Search */}
           <div className="relative lg:col-span-2">
             <Search
               size={14}
@@ -251,16 +248,15 @@ export function SequencesPage() {
               onChange={(e) => updateParam('q', e.target.value)}
               placeholder="Filter accession, pathogen, host..."
               aria-label="Filter sequences"
-              className="h-9 w-full rounded-md border border-[var(--border)] bg-[var(--bg-canvas)] pl-8 pr-3 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none"
+              className="luma-input h-9 w-full pl-8 pr-3 text-xs placeholder:text-[var(--text-muted)]"
             />
           </div>
 
-          {/* Pathogen */}
           <select
             value={pathogenFilter}
             onChange={(e) => updateParam('pathogen', e.target.value)}
             aria-label="Filter by pathogen"
-            className="h-9 w-full min-w-0 truncate rounded-md border border-[var(--border)] bg-[var(--bg-canvas)] px-2.5 text-xs text-[var(--text-primary)] focus:border-[var(--accent)] focus:outline-none"
+            className="luma-input h-9 w-full min-w-0 truncate px-3 text-xs"
           >
             <option value="">All pathogens</option>
             {pathogens.map((p) => (
@@ -270,26 +266,24 @@ export function SequencesPage() {
             ))}
           </select>
 
-          {/* Host Category */}
           <select
             value={categoryFilter}
             onChange={(e) => updateParam('category', e.target.value)}
             aria-label="Filter by host category"
-            className="h-9 w-full min-w-0 truncate rounded-md border border-[var(--border)] bg-[var(--bg-canvas)] px-2.5 text-xs text-[var(--text-primary)] focus:border-[var(--accent)] focus:outline-none"
+            className="luma-input h-9 w-full min-w-0 truncate px-2.5 text-xs"
           >
-            <option value="">All host categories</option>
+            <option value="">All hosts</option>
             <option value="livestock">Livestock</option>
             <option value="plant">Plant / Crop</option>
           </select>
 
-          {/* Molecule Type */}
           <select
             value={typeFilter}
             onChange={(e) => updateParam('type', e.target.value)}
             aria-label="Filter by molecule type"
-            className="h-9 w-full min-w-0 truncate rounded-md border border-[var(--border)] bg-[var(--bg-canvas)] px-2.5 text-xs text-[var(--text-primary)] focus:border-[var(--accent)] focus:outline-none"
+            className="luma-input h-9 w-full min-w-0 truncate px-2.5 text-xs"
           >
-            <option value="">All molecule types</option>
+            <option value="">All molecules</option>
             {sequenceTypes.map((t) => (
               <option key={t} value={t}>
                 {t}
@@ -297,42 +291,43 @@ export function SequencesPage() {
             ))}
           </select>
 
-          {/* QC Status */}
           <select
             value={qcFilter}
             onChange={(e) => updateParam('qc', e.target.value)}
             aria-label="Filter by QC status"
-            className="h-9 w-full min-w-0 truncate rounded-md border border-[var(--border)] bg-[var(--bg-canvas)] px-2.5 text-xs text-[var(--text-primary)] focus:border-[var(--accent)] focus:outline-none"
+            className="luma-input h-9 w-full min-w-0 truncate px-2.5 text-xs"
           >
-            <option value="">All QC statuses</option>
+            <option value="">All QC</option>
             <option value="pass">Pass</option>
             <option value="pending">Pending</option>
             <option value="fail">Fail</option>
           </select>
         </div>
 
-        {/* Scale segmented pills & range toggle */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pt-1">
-          <div className="flex flex-wrap items-center gap-2">
-            <span className="text-xs text-[var(--text-muted)]">Scale:</span>
-            {[
-              { id: 'all', label: 'All' },
-              { id: 'genome', label: 'Genome-scale (>= 1 kb)' },
-              { id: 'fragment', label: 'Fragment (< 1 kb)' },
-            ].map((opt) => (
-              <button
-                key={opt.id}
-                type="button"
-                onClick={() => updateParam('scale', opt.id)}
-                className={`rounded-md border px-2.5 py-1 text-xs font-medium transition-colors ${
-                  scaleFilter === opt.id
-                    ? 'border-[var(--accent)] bg-[var(--bg-subtle)] text-[var(--accent)]'
-                    : 'border-[var(--border)] bg-[var(--bg-canvas)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
-                }`}
-              >
-                {opt.label}
-              </button>
-            ))}
+        {/* Scale segmented control & range toggle */}
+        <div className="flex flex-wrap items-center justify-between gap-3 pt-0.5">
+          <div className="flex flex-wrap items-center gap-2.5">
+            <span className="text-xs text-[var(--text-muted)]">Scale</span>
+            <div className="luma-segmented inline-flex flex-wrap gap-0.5">
+              {[
+                { id: 'all', label: 'All' },
+                { id: 'genome', label: 'Genome (>= 1 kb)' },
+                { id: 'fragment', label: 'Fragment (< 1 kb)' },
+              ].map((opt) => (
+                <button
+                  key={opt.id}
+                  type="button"
+                  onClick={() => updateParam('scale', opt.id)}
+                  className={`rounded-lg px-3 py-1 text-xs font-medium transition-colors ${
+                    scaleFilter === opt.id
+                      ? 'luma-segment-active'
+                      : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
+                  }`}
+                >
+                  {opt.label}
+                </button>
+              ))}
+            </div>
           </div>
 
           <button
@@ -345,31 +340,31 @@ export function SequencesPage() {
         </div>
 
         {showRanges ? (
-          <div className="grid grid-cols-2 gap-3 border-t border-[var(--border)] pt-3 sm:grid-cols-4">
-            <label className="space-y-1 text-xs">
-              <span className="text-[var(--text-muted)]">Min Length (bp)</span>
+          <div className="grid grid-cols-2 gap-3 border-t border-[var(--divider)] pt-3.5 sm:grid-cols-4">
+            <label className="space-y-1.5 text-xs">
+              <span className="block text-[var(--text-muted)]">Min Length (bp)</span>
               <input
                 type="number"
                 min={0}
                 value={minLen}
                 onChange={(e) => updateParam('minLen', e.target.value)}
                 placeholder="e.g. 1000"
-                className="h-8 w-full rounded-md border border-[var(--border)] bg-[var(--bg-canvas)] px-2.5 font-mono text-xs text-[var(--text-primary)] focus:border-[var(--accent)] focus:outline-none"
+                className="luma-input h-8 w-full px-3 font-mono text-xs"
               />
             </label>
-            <label className="space-y-1 text-xs">
-              <span className="text-[var(--text-muted)]">Max Length (bp)</span>
+            <label className="space-y-1.5 text-xs">
+              <span className="block text-[var(--text-muted)]">Max Length (bp)</span>
               <input
                 type="number"
                 min={0}
                 value={maxLen}
                 onChange={(e) => updateParam('maxLen', e.target.value)}
                 placeholder="e.g. 250000"
-                className="h-8 w-full rounded-md border border-[var(--border)] bg-[var(--bg-canvas)] px-2.5 font-mono text-xs text-[var(--text-primary)] focus:border-[var(--accent)] focus:outline-none"
+                className="luma-input h-8 w-full px-3 font-mono text-xs"
               />
             </label>
-            <label className="space-y-1 text-xs">
-              <span className="text-[var(--text-muted)]">Min GC (%)</span>
+            <label className="space-y-1.5 text-xs">
+              <span className="block text-[var(--text-muted)]">Min GC (%)</span>
               <input
                 type="number"
                 min={0}
@@ -378,11 +373,11 @@ export function SequencesPage() {
                 value={minGc}
                 onChange={(e) => updateParam('minGc', e.target.value)}
                 placeholder="0"
-                className="h-8 w-full rounded-md border border-[var(--border)] bg-[var(--bg-canvas)] px-2.5 font-mono text-xs text-[var(--text-primary)] focus:border-[var(--accent)] focus:outline-none"
+                className="luma-input h-8 w-full px-3 font-mono text-xs"
               />
             </label>
-            <label className="space-y-1 text-xs">
-              <span className="text-[var(--text-muted)]">Max GC (%)</span>
+            <label className="space-y-1.5 text-xs">
+              <span className="block text-[var(--text-muted)]">Max GC (%)</span>
               <input
                 type="number"
                 min={0}
@@ -391,21 +386,20 @@ export function SequencesPage() {
                 value={maxGc}
                 onChange={(e) => updateParam('maxGc', e.target.value)}
                 placeholder="100"
-                className="h-8 w-full rounded-md border border-[var(--border)] bg-[var(--bg-canvas)] px-2.5 font-mono text-xs text-[var(--text-primary)] focus:border-[var(--accent)] focus:outline-none"
+                className="luma-input h-8 w-full px-3 font-mono text-xs"
               />
             </label>
           </div>
         ) : null}
 
-        {/* Active filter chips */}
         {activeChips.length > 0 ? (
-          <div className="flex flex-wrap items-center gap-2 border-t border-[var(--border)] pt-3">
+          <div className="flex flex-wrap items-center gap-2 border-t border-[var(--divider)] pt-3">
             {activeChips.map((chip) => (
               <button
                 key={chip.key}
                 type="button"
                 onClick={() => updateParam(chip.key, '')}
-                className="inline-flex items-center gap-1 rounded border border-[var(--border)] bg-[var(--bg-subtle)] px-2 py-0.5 text-xs text-[var(--text-primary)] hover:border-[var(--border-strong)]"
+                className="inline-flex items-center gap-1.5 rounded-full bg-[var(--bg-fill)] px-3 py-1 text-xs font-medium text-[var(--text-primary)] transition-colors hover:bg-[var(--bg-fill-hover)]"
               >
                 <span>{chip.label}</span>
                 <X size={12} className="text-[var(--text-muted)]" />
@@ -414,7 +408,7 @@ export function SequencesPage() {
             <button
               type="button"
               onClick={resetAllFilters}
-              className="inline-flex items-center gap-1 text-xs font-medium text-[var(--accent)] hover:underline"
+              className="inline-flex items-center gap-1 px-2 py-1 text-xs font-medium text-[var(--accent)] hover:underline"
             >
               <RotateCcw size={12} />
               Reset all
@@ -424,7 +418,7 @@ export function SequencesPage() {
       </div>
 
       {/* Results count & page size */}
-      <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-[var(--text-secondary)]">
+      <div className="flex flex-wrap items-center justify-between gap-2 px-1 text-xs text-[var(--text-secondary)]">
         <div className="tabular-nums">
           {status === 'ready' ? (
             sorted.length === 0 ? (
@@ -439,7 +433,7 @@ export function SequencesPage() {
                 <span className="font-mono font-medium text-[var(--text-primary)]">
                   {sorted.length}
                 </span>{' '}
-                filtered sequences ({sequences.length} total)
+                sequences ({sequences.length} total)
               </>
             )
           ) : (
@@ -447,12 +441,12 @@ export function SequencesPage() {
           )}
         </div>
         <label className="flex items-center gap-2">
-          <span>Rows:</span>
+          <span>Rows</span>
           <select
             value={pageSize}
             onChange={(e) => updateParam('pageSize', e.target.value)}
             aria-label="Rows per page"
-            className="h-7 rounded border border-[var(--border)] bg-[var(--bg-surface)] px-2 font-mono text-xs text-[var(--text-primary)]"
+            className="luma-input h-7 px-2 font-mono text-xs"
           >
             <option value="10">10</option>
             <option value="15">15</option>
@@ -463,11 +457,11 @@ export function SequencesPage() {
       </div>
 
       {/* Table */}
-      <div className="overflow-x-auto rounded-lg border border-[var(--border)] bg-[var(--bg-surface)]">
-        <table className="w-full min-w-[780px] border-collapse text-left text-xs">
+      <div className="luma-card overflow-x-auto">
+        <table className="w-full min-w-[760px] border-collapse text-left text-xs">
           <thead>
-            <tr className="border-b border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--text-muted)]">
-              <th className="px-4 py-2.5 font-medium">
+            <tr className="border-b border-[var(--divider)] text-[var(--text-muted)]">
+              <th className="px-5 py-3.5 font-medium">
                 <button
                   type="button"
                   onClick={() => toggleSort('ncbi_accession')}
@@ -476,7 +470,7 @@ export function SequencesPage() {
                   Accession {renderSortIcon('ncbi_accession')}
                 </button>
               </th>
-              <th className="px-4 py-2.5 font-medium">
+              <th className="px-4 py-3.5 font-medium">
                 <button
                   type="button"
                   onClick={() => toggleSort('pathogen_name')}
@@ -485,9 +479,9 @@ export function SequencesPage() {
                   Pathogen {renderSortIcon('pathogen_name')}
                 </button>
               </th>
-              <th className="px-4 py-2.5 font-medium">Host Species</th>
-              <th className="px-4 py-2.5 font-medium">Type / Scale</th>
-              <th className="px-4 py-2.5 text-right font-medium">
+              <th className="px-4 py-3.5 font-medium">Host Species</th>
+              <th className="px-4 py-3.5 font-medium">Type / Scale</th>
+              <th className="px-4 py-3.5 text-right font-medium">
                 <button
                   type="button"
                   onClick={() => toggleSort('sequence_length')}
@@ -496,7 +490,7 @@ export function SequencesPage() {
                   Length (bp) {renderSortIcon('sequence_length')}
                 </button>
               </th>
-              <th className="px-4 py-2.5 text-right font-medium">
+              <th className="px-4 py-3.5 text-right font-medium">
                 <button
                   type="button"
                   onClick={() => toggleSort('gc_content')}
@@ -505,31 +499,31 @@ export function SequencesPage() {
                   GC % {renderSortIcon('gc_content')}
                 </button>
               </th>
-              <th className="px-4 py-2.5 font-medium">QC</th>
-              <th className="px-4 py-2.5 text-right font-medium">Record</th>
+              <th className="px-4 py-3.5 font-medium">QC</th>
+              <th className="px-5 py-3.5 text-right font-medium">NCBI</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[var(--border)]">
+          <tbody className="divide-y divide-[var(--divider)]">
             {status === 'loading' ? (
               <tr>
-                <td colSpan={8} className="px-4 py-8 text-center text-[var(--text-muted)]">
+                <td colSpan={8} className="px-5 py-10 text-center text-[var(--text-muted)]">
                   Fetching sequence records from API...
                 </td>
               </tr>
             ) : paginated.length === 0 ? (
               <tr>
-                <td colSpan={8} className="px-4 py-10 text-center">
+                <td colSpan={8} className="px-5 py-12 text-center">
                   <p className="text-sm font-medium text-[var(--text-primary)]">
                     No sequences match these filters
                   </p>
                   <p className="mt-1 text-xs text-[var(--text-muted)]">
-                    Try clearing one or more filter constraints to broaden results.
+                    Clear one or more filter constraints to broaden results.
                   </p>
                   {activeChips.length > 0 ? (
                     <button
                       type="button"
                       onClick={resetAllFilters}
-                      className="mt-3 rounded-md border border-[var(--border)] bg-[var(--bg-subtle)] px-3 py-1.5 text-xs font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)]"
+                      className="luma-btn-secondary mt-3 px-3.5 py-1.5 text-xs font-medium"
                     >
                       Reset all filters
                     </button>
@@ -541,12 +535,12 @@ export function SequencesPage() {
                 <tr
                   key={seq.sequence_id}
                   onClick={() => openSequenceDrawer(seq.sequence_id)}
-                  className="cursor-pointer transition-colors hover:bg-[var(--bg-subtle)]"
+                  className="group cursor-pointer transition-colors hover:bg-[var(--bg-fill)]"
                 >
-                  <td className="px-4 py-3 font-mono font-semibold text-[var(--accent)] whitespace-nowrap">
+                  <td className="px-5 py-3.5 font-mono font-semibold text-[var(--accent)] whitespace-nowrap">
                     {seq.ncbi_accession}
                   </td>
-                  <td className="px-4 py-3">
+                  <td className="px-4 py-3.5">
                     <div className="italic text-[var(--text-primary)]">
                       {seq.pathogen_name ?? 'Unspecified'}
                     </div>
@@ -554,7 +548,7 @@ export function SequencesPage() {
                       {getPathogenShortCode(seq.pathogen_name)}
                     </div>
                   </td>
-                  <td className="px-4 py-3">
+                  <td className="px-4 py-3.5">
                     <div className="italic text-[var(--text-primary)]">
                       {seq.species_name ?? '—'}
                     </div>
@@ -562,21 +556,21 @@ export function SequencesPage() {
                       {seq.species_common_name ?? seq.species_category ?? ''}
                     </div>
                   </td>
-                  <td className="px-4 py-3 text-[var(--text-secondary)]">
+                  <td className="px-4 py-3.5 text-[var(--text-secondary)]">
                     <div className="font-mono">{seq.sequence_type}</div>
                     <div className="text-[11px] text-[var(--text-muted)]">
                       {seq.scale === 'genome' ? 'Genome-scale' : 'Fragment'}
                     </div>
                   </td>
-                  <td className="px-4 py-3 text-right font-mono tabular-nums text-[var(--text-primary)]">
+                  <td className="px-4 py-3.5 text-right font-mono tabular-nums text-[var(--text-primary)]">
                     {seq.sequence_length.toLocaleString()}
                   </td>
-                  <td className="px-4 py-3 text-right">
+                  <td className="px-4 py-3.5 text-right">
                     {seq.gc_content !== null ? (
                       <div className="inline-flex items-center gap-2">
-                        <div className="hidden h-1.5 w-14 overflow-hidden rounded-full bg-[var(--bg-subtle)] sm:block">
+                        <div className="hidden h-1.5 w-14 overflow-hidden rounded-full bg-[var(--bg-fill)] sm:block">
                           <div
-                            className="h-full bg-[var(--accent)]"
+                            className="h-full rounded-full bg-[var(--accent)]"
                             style={{ width: `${Math.min(100, Math.max(0, seq.gc_content))}%` }}
                           />
                         </div>
@@ -588,34 +582,25 @@ export function SequencesPage() {
                       '—'
                     )}
                   </td>
-                  <td className="px-4 py-3">
+                  <td className="px-4 py-3.5">
                     <StatusBadge value={seq.qc_status} variant="qc" />
                   </td>
                   <td
-                    className="px-4 py-3 text-right whitespace-nowrap"
+                    className="px-5 py-3.5 text-right whitespace-nowrap"
                     onClick={(e) => e.stopPropagation()}
                   >
-                    <div className="inline-flex items-center gap-2">
-                      <button
-                        type="button"
-                        onClick={() => openSequenceDrawer(seq.sequence_id)}
-                        className="rounded border border-[var(--border)] px-2 py-1 text-[11px] font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)]"
-                      >
-                        Inspect
-                      </button>
-                      <a
-                        href={`https://www.ncbi.nlm.nih.gov/nuccore/${encodeURIComponent(
-                          seq.ncbi_accession
-                        )}`}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        aria-label={`Open ${seq.ncbi_accession} on NCBI`}
-                        title="Open on NCBI GenBank"
-                        className="inline-flex h-6 w-6 items-center justify-center rounded border border-[var(--border)] text-[var(--text-secondary)] hover:text-[var(--accent)]"
-                      >
-                        <ExternalLink size={12} />
-                      </a>
-                    </div>
+                    <a
+                      href={`https://www.ncbi.nlm.nih.gov/nuccore/${encodeURIComponent(
+                        seq.ncbi_accession
+                      )}`}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Open ${seq.ncbi_accession} on NCBI`}
+                      title="Open on NCBI GenBank"
+                      className="inline-flex h-7 w-7 items-center justify-center rounded-full text-[var(--text-muted)] transition-colors hover:bg-[var(--bg-fill-hover)] hover:text-[var(--accent)]"
+                    >
+                      <ExternalLink size={13} />
+                    </a>
                   </td>
                 </tr>
               ))
@@ -631,7 +616,7 @@ export function SequencesPage() {
             type="button"
             disabled={safePage <= 1}
             onClick={() => updateParam('page', String(safePage - 1), false)}
-            className="rounded-md border border-[var(--border)] bg-[var(--bg-surface)] px-3 py-1.5 font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)] disabled:opacity-40"
+            className="luma-btn-secondary px-4 py-1.5 font-medium disabled:opacity-40"
           >
             Previous
           </button>
@@ -642,7 +627,7 @@ export function SequencesPage() {
             type="button"
             disabled={safePage >= totalPages}
             onClick={() => updateParam('page', String(safePage + 1), false)}
-            className="rounded-md border border-[var(--border)] bg-[var(--bg-surface)] px-3 py-1.5 font-medium text-[var(--text-primary)] hover:border-[var(--border-strong)] disabled:opacity-40"
+            className="luma-btn-secondary px-4 py-1.5 font-medium disabled:opacity-40"
           >
             Next
           </button>

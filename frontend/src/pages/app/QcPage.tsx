@@ -65,45 +65,45 @@ export function QcPage() {
           Quality Control Ledger
         </h1>
         <p className="mt-1 text-sm text-[var(--text-secondary)]">
-          Review records from the <code className="font-mono text-xs">qc</code> table joined to ingested sequences. Click any row to inspect the sequence.
+          Review records from the <code className="font-mono text-xs">qc</code> table marking ingested GenBank accessions as pre-validated.
         </p>
       </div>
 
-      {/* KPI row */}
-      <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-6">
-        <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] p-3.5">
-          <div className="text-[11px] text-[var(--text-muted)]">Total QC Records</div>
-          <div className="mt-1 font-mono text-xl font-semibold tabular-nums text-[var(--text-primary)]">
+      {/* Single Calm Luma Metric Card */}
+      <div className="luma-card grid grid-cols-2 gap-6 p-6 sm:grid-cols-3 lg:grid-cols-6">
+        <div>
+          <div className="text-xs font-medium text-[var(--text-muted)]">Total QC Records</div>
+          <div className="mt-1.5 font-mono text-2xl font-semibold tabular-nums text-[var(--text-primary)]">
             {status === 'ready' ? summary.total : '—'}
           </div>
         </div>
-        <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] p-3.5">
-          <div className="text-[11px] text-[var(--text-muted)]">Passed</div>
-          <div className="mt-1 font-mono text-xl font-semibold tabular-nums text-[var(--text-primary)]">
+        <div>
+          <div className="text-xs font-medium text-[var(--text-muted)]">Passed</div>
+          <div className="mt-1.5 font-mono text-2xl font-semibold tabular-nums text-[var(--text-primary)]">
             {status === 'ready' ? summary.pass : '—'}
           </div>
         </div>
-        <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] p-3.5">
-          <div className="text-[11px] text-[var(--text-muted)]">Pending</div>
-          <div className="mt-1 font-mono text-xl font-semibold tabular-nums text-[var(--text-primary)]">
+        <div>
+          <div className="text-xs font-medium text-[var(--text-muted)]">Pending</div>
+          <div className="mt-1.5 font-mono text-2xl font-semibold tabular-nums text-[var(--text-primary)]">
             {status === 'ready' ? summary.pending : '—'}
           </div>
         </div>
-        <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] p-3.5">
-          <div className="text-[11px] text-[var(--text-muted)]">Failed</div>
-          <div className="mt-1 font-mono text-xl font-semibold tabular-nums text-[var(--text-primary)]">
+        <div>
+          <div className="text-xs font-medium text-[var(--text-muted)]">Failed</div>
+          <div className="mt-1.5 font-mono text-2xl font-semibold tabular-nums text-[var(--text-primary)]">
             {status === 'ready' ? summary.fail : '—'}
           </div>
         </div>
-        <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] p-3.5">
-          <div className="text-[11px] text-[var(--text-muted)]">Contamination Flagged</div>
-          <div className="mt-1 font-mono text-xl font-semibold tabular-nums text-[var(--text-primary)]">
+        <div>
+          <div className="text-xs font-medium text-[var(--text-muted)]">Contamination Flagged</div>
+          <div className="mt-1.5 font-mono text-2xl font-semibold tabular-nums text-[var(--text-primary)]">
             {status === 'ready' ? summary.flagged : '—'}
           </div>
         </div>
-        <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] p-3.5">
-          <div className="text-[11px] text-[var(--text-muted)]">Mean Coverage</div>
-          <div className="mt-1 font-mono text-xl font-semibold tabular-nums text-[var(--text-primary)]">
+        <div>
+          <div className="text-xs font-medium text-[var(--text-muted)]">Mean Coverage</div>
+          <div className="mt-1.5 font-mono text-2xl font-semibold tabular-nums text-[var(--text-primary)]">
             {status === 'ready' && summary.avgCoverage !== null
               ? `${summary.avgCoverage}%`
               : '—'}
@@ -111,13 +111,8 @@ export function QcPage() {
         </div>
       </div>
 
-      {/* Methodology note */}
-      <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] px-4 py-3 text-xs text-[var(--text-secondary)]">
-        <strong className="font-medium text-[var(--text-primary)]">QC note:</strong> Current QC records mark NCBI GenBank accessions as pre-validated; independent read-level coverage analysis is not performed in this prototype stage.
-      </div>
-
       {/* Filters */}
-      <div className="rounded-lg border border-[var(--border)] bg-[var(--bg-surface)] p-4">
+      <div className="luma-card p-5">
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
           <div className="relative">
             <Search
@@ -130,7 +125,7 @@ export function QcPage() {
               onChange={(e) => setSearch(e.target.value)}
               placeholder="Search accession, pathogen, notes..."
               aria-label="Search QC records"
-              className="h-9 w-full rounded-md border border-[var(--border)] bg-[var(--bg-canvas)] pl-8 pr-3 text-xs text-[var(--text-primary)] placeholder:text-[var(--text-muted)] focus:border-[var(--accent)] focus:outline-none"
+              className="luma-input h-9 w-full pl-8 pr-3 text-xs placeholder:text-[var(--text-muted)]"
             />
           </div>
 
@@ -138,7 +133,7 @@ export function QcPage() {
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
             aria-label="Filter by QC status"
-            className="h-9 rounded-md border border-[var(--border)] bg-[var(--bg-canvas)] px-2.5 text-xs text-[var(--text-primary)] focus:border-[var(--accent)] focus:outline-none"
+            className="luma-input h-9 px-3 text-xs"
           >
             <option value="">All QC statuses</option>
             <option value="pass">Pass</option>
@@ -150,7 +145,7 @@ export function QcPage() {
             value={pathogenFilter}
             onChange={(e) => setPathogenFilter(e.target.value)}
             aria-label="Filter by pathogen"
-            className="h-9 w-full min-w-0 truncate rounded-md border border-[var(--border)] bg-[var(--bg-canvas)] px-2.5 text-xs text-[var(--text-primary)] focus:border-[var(--accent)] focus:outline-none"
+            className="luma-input h-9 w-full min-w-0 truncate px-3 text-xs"
           >
             <option value="">All pathogens</option>
             {pathogens.map((p) => (
@@ -166,7 +161,7 @@ export function QcPage() {
               setContaminationFilter(e.target.value as 'all' | 'clean' | 'flagged')
             }
             aria-label="Filter by contamination flag"
-            className="h-9 rounded-md border border-[var(--border)] bg-[var(--bg-canvas)] px-2.5 text-xs text-[var(--text-primary)] focus:border-[var(--accent)] focus:outline-none"
+            className="luma-input h-9 px-3 text-xs"
           >
             <option value="all">All contamination states</option>
             <option value="clean">Clean only</option>
@@ -197,29 +192,29 @@ export function QcPage() {
       </div>
 
       {/* Table */}
-      <div className="overflow-x-auto rounded-lg border border-[var(--border)] bg-[var(--bg-surface)]">
+      <div className="luma-card overflow-x-auto">
         <table className="w-full min-w-[740px] border-collapse text-left text-xs">
           <thead>
-            <tr className="border-b border-[var(--border)] bg-[var(--bg-subtle)] text-[var(--text-muted)]">
-              <th className="px-4 py-2.5 font-medium">Accession</th>
-              <th className="px-4 py-2.5 font-medium">Pathogen</th>
-              <th className="px-4 py-2.5 font-medium">Status</th>
-              <th className="px-4 py-2.5 text-right font-medium">Coverage</th>
-              <th className="px-4 py-2.5 font-medium">Contamination</th>
-              <th className="px-4 py-2.5 font-medium">Reviewed</th>
-              <th className="px-4 py-2.5 font-medium">Notes</th>
+            <tr className="border-b border-[var(--divider)] text-[var(--text-muted)]">
+              <th className="px-5 py-3.5 font-medium">Accession</th>
+              <th className="px-4 py-3.5 font-medium">Pathogen</th>
+              <th className="px-4 py-3.5 font-medium">Status</th>
+              <th className="px-4 py-3.5 text-right font-medium">Coverage</th>
+              <th className="px-4 py-3.5 font-medium">Contamination</th>
+              <th className="px-4 py-3.5 font-medium">Reviewed</th>
+              <th className="px-5 py-3.5 font-medium">Notes</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-[var(--border)]">
+          <tbody className="divide-y divide-[var(--divider)]">
             {status === 'loading' ? (
               <tr>
-                <td colSpan={7} className="px-4 py-8 text-center text-[var(--text-muted)]">
+                <td colSpan={7} className="px-5 py-10 text-center text-[var(--text-muted)]">
                   Loading QC records...
                 </td>
               </tr>
             ) : filtered.length === 0 ? (
               <tr>
-                <td colSpan={7} className="px-4 py-8 text-center text-[var(--text-muted)]">
+                <td colSpan={7} className="px-5 py-10 text-center text-[var(--text-muted)]">
                   No QC records match the current filters.
                 </td>
               </tr>
@@ -228,12 +223,12 @@ export function QcPage() {
                 <tr
                   key={row.qc_id}
                   onClick={() => openSequenceDrawer(row.sequence_id)}
-                  className="cursor-pointer transition-colors hover:bg-[var(--bg-subtle)]"
+                  className="cursor-pointer transition-colors hover:bg-[var(--bg-fill)]"
                 >
-                  <td className="px-4 py-3 font-mono font-semibold text-[var(--accent)] whitespace-nowrap">
+                  <td className="px-5 py-3.5 font-mono font-semibold text-[var(--accent)] whitespace-nowrap">
                     {row.ncbi_accession}
                   </td>
-                  <td className="px-4 py-3">
+                  <td className="px-4 py-3.5">
                     {row.pathogen_name ? (
                       <>
                         <div className="italic text-[var(--text-primary)]">
@@ -247,19 +242,19 @@ export function QcPage() {
                       '—'
                     )}
                   </td>
-                  <td className="px-4 py-3">
+                  <td className="px-4 py-3.5">
                     <StatusBadge value={row.qc_status} variant="qc" />
                   </td>
-                  <td className="px-4 py-3 text-right font-mono tabular-nums text-[var(--text-primary)]">
+                  <td className="px-4 py-3.5 text-right font-mono tabular-nums text-[var(--text-primary)]">
                     {row.coverage !== null ? `${row.coverage}%` : '—'}
                   </td>
-                  <td className="px-4 py-3 font-mono text-[var(--text-secondary)]">
+                  <td className="px-4 py-3.5 font-mono text-[var(--text-secondary)]">
                     {row.contamination_flag ? 'Flagged' : 'Clean'}
                   </td>
-                  <td className="px-4 py-3 font-mono tabular-nums text-[var(--text-secondary)]">
+                  <td className="px-4 py-3.5 font-mono tabular-nums text-[var(--text-secondary)]">
                     {row.reviewed_at ? row.reviewed_at.slice(0, 10) : '—'}
                   </td>
-                  <td className="max-w-xs truncate px-4 py-3 text-[var(--text-secondary)]">
+                  <td className="max-w-xs truncate px-5 py-3.5 text-[var(--text-secondary)]">
                     {row.qc_notes ?? '—'}
                   </td>
                 </tr>
