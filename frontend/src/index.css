@@ -1,0 +1,190 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  color-scheme: light;
+  --bg-canvas: #f5f5f7;
+  --bg-surface: #ffffff;
+  --bg-surface-translucent: rgba(245, 245, 247, 0.84);
+  --bg-elevated: #ffffff;
+  --bg-fill: rgba(0, 0, 0, 0.045);
+  --bg-fill-hover: rgba(0, 0, 0, 0.075);
+  --bg-fill-active: rgba(0, 0, 0, 0.085);
+
+  --divider: rgba(0, 0, 0, 0.06);
+  --ring-subtle: rgba(0, 0, 0, 0.045);
+  --shadow-luma: 0 1px 2px rgba(0, 0, 0, 0.03), 0 8px 24px -6px rgba(0, 0, 0, 0.05);
+  --shadow-luma-lg: 0 20px 50px -12px rgba(0, 0, 0, 0.14), 0 4px 12px rgba(0, 0, 0, 0.04);
+
+  --text-primary: #141416;
+  --text-secondary: #5c5c66;
+  --text-muted: #868690;
+
+  --accent: #0f766e;
+  --accent-hover: #0d625b;
+  --accent-ring: rgba(15, 118, 110, 0.18);
+
+  --btn-primary-bg: #18181b;
+  --btn-primary-hover: #27272a;
+  --btn-primary-ink: #ffffff;
+}
+
+html.dark {
+  color-scheme: dark;
+  --bg-canvas: #111113;
+  --bg-surface: #1a1a1e;
+  --bg-surface-translucent: rgba(17, 17, 19, 0.84);
+  --bg-elevated: #222227;
+  --bg-fill: rgba(255, 255, 255, 0.06);
+  --bg-fill-hover: rgba(255, 255, 255, 0.095);
+  --bg-fill-active: rgba(255, 255, 255, 0.12);
+
+  --divider: rgba(255, 255, 255, 0.065);
+  --ring-subtle: rgba(255, 255, 255, 0.065);
+  --shadow-luma: 0 2px 10px rgba(0, 0, 0, 0.22), 0 12px 28px -8px rgba(0, 0, 0, 0.30);
+  --shadow-luma-lg: 0 24px 60px -12px rgba(0, 0, 0, 0.65);
+
+  --text-primary: #f4f4f6;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+
+  --accent: #2dd4bf;
+  --accent-hover: #5eead4;
+  --accent-ring: rgba(45, 212, 191, 0.22);
+
+  --btn-primary-bg: #f4f4f6;
+  --btn-primary-hover: #ffffff;
+  --btn-primary-ink: #111113;
+}
+
+@layer base {
+  html {
+    font-family: -apple-system, BlinkMacSystemFont, 'Plus Jakarta Sans', 'Inter', 'Segoe UI', sans-serif;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-underline-offset: 3px;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background-color: var(--accent-ring);
+    color: var(--text-primary);
+  }
+
+  code,
+  pre,
+  .font-mono {
+    font-family: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.luma-card {
+  background-color: var(--bg-surface);
+  border-radius: 1.25rem;
+  box-shadow: var(--shadow-luma), inset 0 0 0 1px var(--ring-subtle);
+}
+
+.luma-card-interactive {
+  background-color: var(--bg-surface);
+  border-radius: 1.25rem;
+  box-shadow: var(--shadow-luma), inset 0 0 0 1px var(--ring-subtle);
+  transition: transform 180ms cubic-bezier(0.22, 1, 0.36, 1), box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.luma-card-interactive:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--shadow-luma-lg), inset 0 0 0 1px var(--ring-subtle);
+}
+
+.luma-input {
+  background-color: var(--bg-fill);
+  border: none;
+  border-radius: 0.75rem;
+  color: var(--text-primary);
+  transition: background-color 150ms ease, box-shadow 150ms ease;
+}
+
+.luma-input:hover:not(:focus) {
+  background-color: var(--bg-fill-hover);
+}
+
+.luma-input:focus {
+  background-color: var(--bg-surface);
+  box-shadow: 0 0 0 1px var(--ring-subtle), 0 0 0 3px var(--accent-ring);
+  outline: none;
+}
+
+html.dark .luma-input:focus {
+  background-color: var(--bg-elevated);
+}
+
+.luma-btn-primary {
+  background-color: var(--btn-primary-bg);
+  color: var(--btn-primary-ink);
+  border-radius: 9999px;
+  transition: background-color 150ms ease, transform 150ms ease;
+}
+
+.luma-btn-primary:hover:not(:disabled) {
+  background-color: var(--btn-primary-hover);
+}
+
+.luma-btn-secondary {
+  background-color: var(--bg-fill);
+  color: var(--text-primary);
+  border: none;
+  border-radius: 9999px;
+  transition: background-color 150ms ease;
+}
+
+.luma-btn-secondary:hover:not(:disabled) {
+  background-color: var(--bg-fill-hover);
+}
+
+.luma-segmented {
+  background-color: var(--bg-fill);
+  border-radius: 0.75rem;
+  padding: 3px;
+}
+
+.luma-segment-active {
+  background-color: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+}
+
+html.dark .luma-segment-active {
+  background-color: var(--bg-elevated);
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+}
+
+/* Subtle custom scrollbars for code/FASTA and tables */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--bg-fill-active);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--text-muted);
+}
